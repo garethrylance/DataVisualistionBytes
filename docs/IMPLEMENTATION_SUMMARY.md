@@ -9,8 +9,8 @@ This document summarizes the features implemented in this project.
 ### Files Created:
 - `src/components/Layout/Sidebar.tsx` - Navigation sidebar component
 - `src/pages/Home.tsx` - Home page with development guidelines
-- `src/pages/Test1.tsx` - Test1 example component
-- `src/pages/Test2.tsx` - Test2 example component
+- `src/pages/Test1.tsx` - CSV Data Loader demo component
+- `src/pages/Test2.tsx` - Example component for future features
 
 ### Features:
 - Sidebar with three navigation items (Home, Test1, Test2)
@@ -22,8 +22,8 @@ This document summarizes the features implemented in this project.
 ### Navigation Structure:
 ```
 / (Home)           → Development Guidelines with tabs
-/test1             → Test1 component with placeholder text
-/test2             → Test2 component with placeholder text
+/test1             → CSV Data Loader demo (load and display CSV files)
+/test2             → Example component with placeholder content
 ```
 
 ## 2. Theme System (Light/Dark Mode)
@@ -164,7 +164,7 @@ src/
 │   └── ThemeContext.tsx        # NEW - Theme state management
 ├── pages/
 │   ├── Home.tsx                # NEW - Guidelines page
-│   ├── Test1.tsx               # NEW - Example component
+│   ├── Test1.tsx               # NEW - CSV Data Loader demo
 │   └── Test2.tsx               # NEW - Example component
 ├── theme/
 │   ├── antdTheme.ts            # NEW - Theme configuration

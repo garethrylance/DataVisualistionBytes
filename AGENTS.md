@@ -1,14 +1,48 @@
-you must 
- - Keep the AGENTS.MD file up to date
- - Keep markdown documentation in the main README.md file up to date
- - Use the Antd design system.
- - Use styled-components for managing CSS styles.
- - Commit all changes to git on completing a task with a description of what you did
+# Agent Development Guidelines
+
+This file contains guidelines and requirements for AI agents working on this project.
+
+## Table of Contents
+- [Core Requirements](#core-requirements)
+- [Technology Stack](#technology-stack)
+- [Styling Guidelines](#styling-guidelines)
+- [Component Architecture](#component-architecture)
+- [Data Management](#data-management)
+- [Documentation Standards](#documentation-standards)
+- [Git Commit Guidelines](#git-commit-guidelines)
+- [Additional Resources](#additional-resources)
+
+## Core Requirements
+
+When working on this project, you must:
+- Keep this AGENTS.md file up to date
+- Keep markdown documentation in the main README.md file up to date
+- Use the Ant Design (antd) design system for UI components
+- Use styled-components for managing CSS styles
+- Follow TypeScript best practices and maintain type safety
+- Commit all changes to git with clear, descriptive commit messages
+
+## Technology Stack
+
+### Key Technologies
+- **Vite**: Fast build tool and development server
+- **React + TypeScript**: Component-based UI with type safety
+- **React Router v6**: Client-side routing for navigation
+- **Ant Design**: Professional UI component library with theming support
+- **D3.js**: Data-driven visualization library
+- **styled-components**: CSS-in-JS styling solution
+
+### Component Architecture
+- **App**: Main application component with routing configuration
+- **AppLayout**: ConfigProvider wrapper for Ant Design theming
+- **Header**: Top bar with theme toggle switch
+- **Sidebar**: Navigation menu with React Router integration
+- **Content**: Routed page components (Home, Test1, Test2)
 
 ## Styling Guidelines
 
 ### Styled-Components Usage
-This project uses **styled-components** for managing CSS styles:
+This project uses **styled-components** for managing CSS styles.
 
 **Best Practices:**
 - Define styled components at the top of each component file, after imports
@@ -17,57 +51,152 @@ This project uses **styled-components** for managing CSS styles:
 - Keep D3 SVG element styles in global CSS (`index.css`) since they're dynamically created
 - Use template literals for styled-component definitions
 - Leverage props for dynamic styling when needed
+- Use the `$` prefix for transient props (e.g., `$isDark`) to prevent them from being passed to DOM
 
 **Example Pattern:**
 ```tsx
 import styled from 'styled-components';
 import { Button } from 'antd';
+import { useTheme } from '../contexts/ThemeContext';
 
 const StyledButton = styled(Button)`
   background-color: #1890ff;
   border-radius: 8px;
-  
+
   &:hover {
     background-color: #40a9ff;
   }
 `;
 
-const Container = styled.div`
+const Container = styled.div<{ $isDark: boolean }>`
   display: flex;
   flex-direction: column;
   padding: 20px;
+  background-color: ${props => props.$isDark ? '#1f1f1f' : '#ffffff'};
 `;
+
+function MyComponent() {
+  const { theme } = useTheme();
+  return (
+    <Container $isDark={theme === 'dark'}>
+      <StyledButton>Click me</StyledButton>
+    </Container>
+  );
+}
 ```
 
+### Theme Support
+- All components should support both light and dark modes
+- Use the `useTheme()` hook from `ThemeContext` to access current theme
+- Leverage Ant Design's ConfigProvider for automatic theming
+- See [docs/THEME_SYSTEM.md](docs/THEME_SYSTEM.md) for detailed theming documentation
 
-## Features
+## Component Architecture
 
+### Layout Structure
+```
+App.tsx (routing and layout)
+├── AppLayout (theme provider)
+├── Header (with theme toggle)
+├── Layout
+│   ├── Sidebar (navigation)
+│   └── Content (routed pages)
+│       ├── Home (development guidelines)
+│       ├── Test1 (CSV demo component)
+│       └── Test2 (example component)
+```
 
-## Development Notes
+### Routing
+- Routes are defined in `src/App.tsx`
+- Navigation uses React Router v6
+- Sidebar menu items automatically highlight active routes
 
-### Current Implementation Status
+## Data Management
 
+The application uses modern React patterns for data management:
 
-### Key Technologies
-- **Vite**: Fast build tool and development server
-- **React + TypeScript**: Component-based UI with type safety
-- **Ant Design**: Professional UI component library
-- **D3.js**: Data-driven visualization library
-- **styled-components**: CSS-in-JS styling solution
+### State Management
+- **Local State**: React `useState` for component-level state
+- **Context API**: `ThemeContext` for global theme state
+- **Props**: For parent-child component communication
 
-### Component Architecture
-- **App**: Main container using Ant Design Layout with Header, Content, and Sider
+### CSV Data Loading
+- CSV files can be loaded and parsed for data visualization
+- D3.js is used for data-driven visualizations
+- See the Test1 component for CSV demo implementation
 
-### Data Management
-The application now uses a modern data loading approach:
+### Data Flow
+1. User selects/loads CSV file
+2. Data is parsed and validated
+3. State is updated with parsed data
+4. Components re-render with new data
+5. D3.js visualizations update accordingly
 
+## Documentation Standards
 
+### Documentation Structure
+- **README.md**: Main project documentation with getting started guide
+- **AGENTS.md**: This file - guidelines for AI agents
+- **docs/**: Detailed documentation
+  - `IMPLEMENTATION_SUMMARY.md`: Implementation details and features
+  - `THEME_SYSTEM.md`: Comprehensive theme system documentation
+- **src/theme/README.md**: Practical theme usage reference
 
+### Keeping Documentation in Sync
+When making changes:
+1. Update relevant code files
+2. Update AGENTS.md if guidelines change
+3. Update README.md if user-facing features change
+4. Update docs/ files for detailed implementation changes
+5. Ensure all documentation is consistent and cross-referenced
+
+## Git Commit Guidelines
+
+### Commit Message Format
+```
+<type>: <description>
+
+[optional body]
+```
+
+**Types:**
+- `feat`: New feature
+- `fix`: Bug fix
+- `docs`: Documentation changes
+- `style`: Code style changes (formatting, etc.)
+- `refactor`: Code refactoring
+- `test`: Adding or updating tests
+- `chore`: Maintenance tasks
+
+**Examples:**
+```
+feat: Add CSV file upload to Test1 component
+
+fix: Resolve theme toggle not persisting on refresh
+
+docs: Update AGENTS.md with data management section
+```
+
+### When to Commit
+- Commit after completing a logical unit of work
+- Ensure code builds and runs before committing
+- Test both light and dark themes before committing UI changes
+- Run `npm run lint` before committing
 
 ## Additional Resources
+
+### Official Documentation
 - [Vite Documentation](https://vitejs.dev/)
-- [Ant Design Documentation](https://ant.design/)
-- [D3.js Documentation](https://d3js.org/)
 - [React Documentation](https://react.dev/)
+- [React Router Documentation](https://reactrouter.com/)
+- [Ant Design Documentation](https://ant.design/)
+- [Ant Design Theming](https://ant.design/docs/react/customize-theme)
+- [D3.js Documentation](https://d3js.org/)
 - [TypeScript Documentation](https://www.typescriptlang.org/)
+- [styled-components Documentation](https://styled-components.com/)
+
+### Project-Specific Documentation
+- [Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)
+- [Theme System Guide](docs/THEME_SYSTEM.md)
+- [Theme Usage Reference](src/theme/README.md)
 

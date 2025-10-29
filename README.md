@@ -8,7 +8,8 @@ A modern React application with sidebar navigation, routing, and theme switching
 - **Routing**: React Router v6 for seamless page transitions
 - **Theme Switching**: Light and dark mode with persistent preference
 - **Guidelines Page**: Core project requirements and best practices
-- **Example Components**: Test1 and Test2 pages with placeholder content
+- **CSV Data Loader**: Interactive CSV file loading and display demo
+- **Example Components**: Test2 page with placeholder content for future features
 - **Responsive Layout**: Ant Design Layout with Header, Sidebar, and Content areas
 
 ## Technology Stack
@@ -61,8 +62,8 @@ npm run dev
 │   │   └── ThemeContext.tsx     # Theme state management
 │   ├── pages/
 │   │   ├── Home.tsx             # Home page with guidelines
-│   │   ├── Test1.tsx            # CSV Demo component
-│   │   └── Test2.tsx            # Test2 example component
+│   │   ├── Test1.tsx            # CSV Data Loader demo
+│   │   └── Test2.tsx            # Example component for future features
 │   ├── theme/
 │   │   ├── antdTheme.ts         # Ant Design theme configuration
 │   │   └── README.md            # Theme system documentation
@@ -91,8 +92,7 @@ The application includes a comprehensive theming system with light and dark mode
 - **Automatic Styling**: All Ant Design components automatically adapt to the theme
 - **Theme Context**: Use `useTheme()` hook to access theme state in any component
 
-#### Using Theme in Components
-
+**Quick Example:**
 ```tsx
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -104,52 +104,31 @@ function MyComponent() {
 }
 ```
 
-See [src/theme/README.md](src/theme/README.md) for complete theming documentation.
+**Detailed Documentation:**
+- [Theme System Guide](docs/THEME_SYSTEM.md) - Comprehensive architecture and best practices
+- [Theme Usage Reference](src/theme/README.md) - Practical usage examples
 
-### Styled-Components Usage
+### Styled-Components
 
-This project uses **styled-components** for managing CSS styles:
+This project uses **styled-components** for CSS-in-JS styling. All styled components should support theming by accepting theme-aware props or using Ant Design's ConfigProvider.
 
-- Define styled components at the top of each component file, after imports
-- Use TypeScript with styled-components for type safety
-- Extend Ant Design components with styled-components using `styled(Component)`
-- Pass theme as props to styled-components for theme-aware styling
-- Use template literals for styled-component definitions
-
-### Example Pattern
-
+**Quick Example:**
 ```tsx
 import styled from 'styled-components';
-import { Button } from 'antd';
 import { useTheme } from '../contexts/ThemeContext';
 
-const StyledButton = styled(Button)`
-  background-color: #1890ff;
-  border-radius: 8px;
-
-  &:hover {
-    background-color: #40a9ff;
-  }
-`;
-
 const Container = styled.div<{ $isDark: boolean }>`
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
   background-color: ${props => props.$isDark ? '#1f1f1f' : '#ffffff'};
   color: ${props => props.$isDark ? '#ffffff' : '#000000'};
 `;
 
 function MyComponent() {
   const { theme } = useTheme();
-
-  return (
-    <Container $isDark={theme === 'dark'}>
-      <StyledButton>Click me</StyledButton>
-    </Container>
-  );
+  return <Container $isDark={theme === 'dark'}>Content</Container>;
 }
 ```
+
+See [AGENTS.md](AGENTS.md) for complete styling guidelines and best practices.
 
 ### Routing
 
