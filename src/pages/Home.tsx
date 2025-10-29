@@ -1,15 +1,7 @@
-import { Tabs, Table, Spin, Alert } from 'antd';
+import { Tabs } from 'antd';
 import styled from 'styled-components';
-import { useCsvData } from '../hooks/useCsvData';
 
 const { TabPane } = Tabs;
-
-interface CsvRow {
-  id: string;
-  name: string;
-  value: string;
-  category: string;
-}
 
 const ContentContainer = styled.div`
   background: white;
@@ -44,50 +36,10 @@ const CodeBlock = styled.pre`
 `;
 
 const Home = () => {
-  const { data, isLoading, error } = useCsvData<CsvRow>('/data/sample.csv');
-
-  const columns = [
-    { title: 'ID', dataIndex: 'id', key: 'id' },
-    { title: 'Name', dataIndex: 'name', key: 'name' },
-    { title: 'Value', dataIndex: 'value', key: 'value' },
-    { title: 'Category', dataIndex: 'category', key: 'category' },
-  ];
-
   return (
     <ContentContainer>
       <Tabs defaultActiveKey="0">
-        <TabPane tab="CSV Data Demo" key="0">
-          <Section>
-            <SectionTitle>TanStack Query CSV Loading</SectionTitle>
-            <p>This demonstrates loading CSV data using TanStack Query and PapaParse.</p>
-
-            {isLoading && (
-              <div style={{ textAlign: 'center', padding: '40px' }}>
-                <Spin size="large" tip="Loading CSV data..." />
-              </div>
-            )}
-
-            {error && (
-              <Alert
-                message="Error Loading CSV"
-                description={error.message}
-                type="error"
-                showIcon
-              />
-            )}
-
-            {data && (
-              <Table
-                dataSource={data}
-                columns={columns}
-                rowKey="id"
-                pagination={{ pageSize: 10 }}
-              />
-            )}
-          </Section>
-        </TabPane>
-
-        <TabPane tab="Guidelines" key="1">
+        <TabPane tab="Guidelines" key="0">
           <Section>
             <SectionTitle>Project Requirements</SectionTitle>
             <p>You must:</p>
@@ -100,7 +52,7 @@ const Home = () => {
           </Section>
         </TabPane>
 
-        <TabPane tab="Styling Guidelines" key="2">
+        <TabPane tab="Styling Guidelines" key="1">
           <Section>
             <SectionTitle>Styled-Components Usage</SectionTitle>
             <p>This project uses <strong>styled-components</strong> for managing CSS styles.</p>
@@ -138,7 +90,7 @@ const Container = styled.div\`
           </Section>
         </TabPane>
 
-        <TabPane tab="Key Technologies" key="3">
+        <TabPane tab="Key Technologies" key="2">
           <Section>
             <SectionTitle>Technology Stack</SectionTitle>
             <List>
@@ -163,7 +115,7 @@ const Container = styled.div\`
           </Section>
         </TabPane>
 
-        <TabPane tab="Resources" key="4">
+        <TabPane tab="Resources" key="3">
           <Section>
             <SectionTitle>Additional Resources</SectionTitle>
             <List>
