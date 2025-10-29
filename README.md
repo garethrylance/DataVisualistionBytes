@@ -61,7 +61,7 @@ npm run dev
 │   │   └── ThemeContext.tsx     # Theme state management
 │   ├── pages/
 │   │   ├── Home.tsx             # Home page with guidelines
-│   │   ├── Test1.tsx            # Test1 example component
+│   │   ├── Test1.tsx            # CSV Demo component
 │   │   └── Test2.tsx            # Test2 example component
 │   ├── theme/
 │   │   ├── antdTheme.ts         # Ant Design theme configuration
@@ -69,6 +69,9 @@ npm run dev
 │   ├── App.tsx                  # Main application component
 │   ├── main.tsx                 # Application entry point
 │   └── index.css                # Global styles
+├── docs/
+│   ├── IMPLEMENTATION_SUMMARY.md # Implementation details
+│   └── THEME_SYSTEM.md          # Theme system documentation
 ├── index.html                   # HTML entry point
 ├── vite.config.ts               # Vite configuration
 ├── tsconfig.json                # TypeScript configuration
@@ -159,6 +162,11 @@ The application uses React Router v6 for navigation:
   2. Import it in `App.tsx`
   3. Add a `<Route>` element
   4. Add a menu item in `Sidebar.tsx`
+
+## Documentation
+
+- [Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md) - Detailed implementation notes and progress
+- [Theme System](docs/THEME_SYSTEM.md) - Complete theming system documentation
 
 ## Additional Resources
 
