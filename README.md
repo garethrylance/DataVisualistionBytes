@@ -1,19 +1,22 @@
-# Tab Interface - Development Guidelines
+# Development Guidelines Application
 
-A simple tab interface built with React, TypeScript, Vite, Ant Design, and styled-components. This application displays development guidelines and best practices in an organized tabbed layout.
+A modern React application with sidebar navigation, routing, and theme switching built with React, TypeScript, Vite, Ant Design, and styled-components. This application displays development guidelines and provides example components with light/dark mode support.
 
 ## Features
 
-- **Guidelines Tab**: Core project requirements and must-follow rules
-- **Styling Guidelines Tab**: Best practices for using styled-components
-- **Key Technologies Tab**: Overview of the technology stack and architecture
-- **Resources Tab**: Links to documentation for all major technologies
+- **Sidebar Navigation**: Easy navigation between different sections
+- **Routing**: React Router v6 for seamless page transitions
+- **Theme Switching**: Light and dark mode with persistent preference
+- **Guidelines Page**: Core project requirements and best practices
+- **Example Components**: Test1 and Test2 pages with placeholder content
+- **Responsive Layout**: Ant Design Layout with Header, Sidebar, and Content areas
 
 ## Technology Stack
 
 - **Vite**: Fast build tool and development server
 - **React + TypeScript**: Component-based UI with type safety
-- **Ant Design**: Professional UI component library
+- **React Router v6**: Client-side routing
+- **Ant Design**: Professional UI component library with theming support
 - **styled-components**: CSS-in-JS styling solution
 
 ## Getting Started
@@ -49,18 +52,56 @@ npm run dev
 ```
 .
 ├── src/
-│   ├── App.tsx          # Main application component with tab interface
-│   ├── main.tsx         # Application entry point
-│   └── index.css        # Global styles
-├── index.html           # HTML entry point
-├── vite.config.ts       # Vite configuration
-├── tsconfig.json        # TypeScript configuration
-├── package.json         # Dependencies and scripts
-├── AGENTS.md           # Source content for the tab interface
-└── README.md           # This file
+│   ├── components/
+│   │   └── Layout/
+│   │       ├── AppLayout.tsx    # ConfigProvider wrapper for theming
+│   │       ├── Header.tsx       # Header with theme toggle
+│   │       └── Sidebar.tsx      # Navigation sidebar
+│   ├── contexts/
+│   │   └── ThemeContext.tsx     # Theme state management
+│   ├── pages/
+│   │   ├── Home.tsx             # Home page with guidelines
+│   │   ├── Test1.tsx            # Test1 example component
+│   │   └── Test2.tsx            # Test2 example component
+│   ├── theme/
+│   │   ├── antdTheme.ts         # Ant Design theme configuration
+│   │   └── README.md            # Theme system documentation
+│   ├── App.tsx                  # Main application component
+│   ├── main.tsx                 # Application entry point
+│   └── index.css                # Global styles
+├── index.html                   # HTML entry point
+├── vite.config.ts               # Vite configuration
+├── tsconfig.json                # TypeScript configuration
+├── package.json                 # Dependencies and scripts
+├── AGENTS.md                    # Development agents documentation
+└── README.md                    # This file
 ```
 
 ## Development Guidelines
+
+### Theme System
+
+The application includes a comprehensive theming system with light and dark mode support:
+
+- **Theme Toggle**: Located in the header (top-right corner)
+- **Theme Persistence**: Your preference is saved to localStorage
+- **Automatic Styling**: All Ant Design components automatically adapt to the theme
+- **Theme Context**: Use `useTheme()` hook to access theme state in any component
+
+#### Using Theme in Components
+
+```tsx
+import { useTheme } from '../contexts/ThemeContext';
+
+function MyComponent() {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
+
+  return <div>Current theme: {theme}</div>;
+}
+```
+
+See [src/theme/README.md](src/theme/README.md) for complete theming documentation.
 
 ### Styled-Components Usage
 
@@ -69,14 +110,15 @@ This project uses **styled-components** for managing CSS styles:
 - Define styled components at the top of each component file, after imports
 - Use TypeScript with styled-components for type safety
 - Extend Ant Design components with styled-components using `styled(Component)`
+- Pass theme as props to styled-components for theme-aware styling
 - Use template literals for styled-component definitions
-- Leverage props for dynamic styling when needed
 
 ### Example Pattern
 
 ```tsx
 import styled from 'styled-components';
 import { Button } from 'antd';
+import { useTheme } from '../contexts/ThemeContext';
 
 const StyledButton = styled(Button)`
   background-color: #1890ff;
@@ -87,18 +129,44 @@ const StyledButton = styled(Button)`
   }
 `;
 
-const Container = styled.div`
+const Container = styled.div<{ $isDark: boolean }>`
   display: flex;
   flex-direction: column;
   padding: 20px;
+  background-color: ${props => props.$isDark ? '#1f1f1f' : '#ffffff'};
+  color: ${props => props.$isDark ? '#ffffff' : '#000000'};
 `;
+
+function MyComponent() {
+  const { theme } = useTheme();
+
+  return (
+    <Container $isDark={theme === 'dark'}>
+      <StyledButton>Click me</StyledButton>
+    </Container>
+  );
+}
 ```
+
+### Routing
+
+The application uses React Router v6 for navigation:
+
+- Routes are defined in [src/App.tsx](src/App.tsx)
+- Sidebar navigation uses React Router's navigation hooks
+- To add a new route:
+  1. Create a component in `src/pages/`
+  2. Import it in `App.tsx`
+  3. Add a `<Route>` element
+  4. Add a menu item in `Sidebar.tsx`
 
 ## Additional Resources
 
 - [Vite Documentation](https://vitejs.dev/)
-- [Ant Design Documentation](https://ant.design/)
 - [React Documentation](https://react.dev/)
+- [React Router Documentation](https://reactrouter.com/)
+- [Ant Design Documentation](https://ant.design/)
+- [Ant Design Theming](https://ant.design/docs/react/customize-theme)
 - [TypeScript Documentation](https://www.typescriptlang.org/)
 - [styled-components Documentation](https://styled-components.com/)
 

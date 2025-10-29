@@ -2,7 +2,12 @@
   "permissions": {
     "allow": [
       "Bash(if not exist \".claude\" mkdir .claude)",
-      "Bash(bash -c 'input=$(cat); git add -A && git diff --cached --quiet || git commit -m \"\"\"\"Session ended - Auto-commit\n\nHook input:\n$input\"\"\"\"')"
+      "Bash(bash -c 'input=$(cat); git add -A && git diff --cached --quiet || git commit -m \"\"\"\"Session ended - Auto-commit\n\nHook input:\n$input\"\"\"\"')",
+      "Bash(find:*)",
+      "Bash(npm install:*)",
+      "Bash(mkdir:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []

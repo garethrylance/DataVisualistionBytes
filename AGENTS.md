@@ -3,6 +3,7 @@ you must
  - Keep markdown documentation in the main README.md file up to date
  - Use the Antd design system.
  - Use styled-components for managing CSS styles.
+ - Commit all changes to git on completing a task with a description of what you did
 
 ## Styling Guidelines
 
