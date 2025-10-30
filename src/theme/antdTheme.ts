@@ -55,5 +55,4 @@ export const darkTheme: ThemeConfig = {
       darkItemHoverBg: '#2a2a2a',
     },
   },
-  algorithm: 'darkAlgorithm' as any,
 };

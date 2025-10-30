@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { Card, Table, Button, Upload, message, Space } from 'antd';
 import { UploadOutlined, FileTextOutlined } from '@ant-design/icons';
 import type { UploadProps } from 'antd';
 import Papa from 'papaparse';
 import { useTheme } from '../contexts/ThemeContext';
+import { useOrganizationData } from '../contexts/OrganizationDataContext';
 
 const Container = styled.div`
   padding: 24px;
@@ -33,12 +34,53 @@ interface CsvRow {
   [key: string]: string | number;
 }
 
+interface TableColumn {
+  title: string;
+  dataIndex: string;
+  key: string;
+}
+
 const Test1 = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const { csvData: contextCsvData, setCsvData: setContextCsvData } = useOrganizationData();
   const [csvData, setCsvData] = useState<CsvRow[]>([]);
-  const [columns, setColumns] = useState<any[]>([]);
+  const [columns, setColumns] = useState<TableColumn[]>([]);
   const [loading, setLoading] = useState(false);
+
+  // Load default CSV from context on mount
+  useEffect(() => {
+    if (contextCsvData) {
+      parseCsvText(contextCsvData);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const parseCsvText = (text: string) => {
+    Papa.parse(text, {
+      header: true,
+      dynamicTyping: true,
+      skipEmptyLines: true,
+      complete: (results) => {
+        if (results.data && results.data.length > 0) {
+          const data = results.data as CsvRow[];
+          setCsvData(data);
+
+          // Generate columns from the first row
+          const keys = Object.keys(data[0]);
+          const cols = keys.map((key) => ({
+            title: key.charAt(0).toUpperCase() + key.slice(1),
+            dataIndex: key,
+            key: key,
+          }));
+          setColumns(cols);
+        }
+      },
+      error: (error: Error) => {
+        message.error(`Error parsing CSV: ${error.message}`);
+      },
+    });
+  };
 
   const loadSampleCsv = async () => {
     setLoading(true);
@@ -46,32 +88,13 @@ const Test1 = () => {
       const response = await fetch('/data/sample.csv');
       const text = await response.text();
 
-      Papa.parse(text, {
-        header: true,
-        dynamicTyping: true,
-        skipEmptyLines: true,
-        complete: (results) => {
-          if (results.data && results.data.length > 0) {
-            const data = results.data as CsvRow[];
-            setCsvData(data);
+      // Save to context
+      setContextCsvData(text);
 
-            // Generate columns from the first row
-            const keys = Object.keys(data[0]);
-            const cols = keys.map((key) => ({
-              title: key.charAt(0).toUpperCase() + key.slice(1),
-              dataIndex: key,
-              key: key,
-            }));
-            setColumns(cols);
-            message.success(`Loaded ${data.length} rows from sample.csv`);
-          }
-          setLoading(false);
-        },
-        error: (error) => {
-          message.error(`Error parsing CSV: ${error.message}`);
-          setLoading(false);
-        },
-      });
+      // Parse and display
+      parseCsvText(text);
+      message.success('Loaded sample.csv');
+      setLoading(false);
     } catch (error) {
       message.error('Error loading CSV file');
       setLoading(false);
@@ -87,32 +110,13 @@ const Test1 = () => {
       reader.onload = (e) => {
         const text = e.target?.result as string;
 
-        Papa.parse(text, {
-          header: true,
-          dynamicTyping: true,
-          skipEmptyLines: true,
-          complete: (results) => {
-            if (results.data && results.data.length > 0) {
-              const data = results.data as CsvRow[];
-              setCsvData(data);
+        // Save to context
+        setContextCsvData(text);
 
-              // Generate columns from the first row
-              const keys = Object.keys(data[0]);
-              const cols = keys.map((key) => ({
-                title: key.charAt(0).toUpperCase() + key.slice(1),
-                dataIndex: key,
-                key: key,
-              }));
-              setColumns(cols);
-              message.success(`Loaded ${data.length} rows from ${file.name}`);
-            }
-            setLoading(false);
-          },
-          error: (error) => {
-            message.error(`Error parsing CSV: ${error.message}`);
-            setLoading(false);
-          },
-        });
+        // Parse and display
+        parseCsvText(text);
+        message.success(`Loaded ${file.name}`);
+        setLoading(false);
       };
 
       reader.onerror = () => {

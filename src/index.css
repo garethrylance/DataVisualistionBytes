@@ -65,3 +65,174 @@ body.dark code {
   font-family: 'Courier New', monospace;
   color: #ffffff;
 }
+
+/* D3 Organization Chart Styles */
+.team-box {
+  fill: #fafafa;
+  stroke: #d9d9d9;
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.dark-theme .team-box {
+  fill: #141414;
+  stroke: #434343;
+}
+
+.oxford-box {
+  fill: #e6f7ff;
+  stroke: #91d5ff;
+}
+
+.dark-theme .oxford-box {
+  fill: #0d2137;
+  stroke: #1890ff;
+}
+
+.team-title {
+  font-size: 16px;
+  font-weight: 600;
+  fill: #000000;
+}
+
+.dark-theme .team-title {
+  fill: #ffffff;
+}
+
+.role-hired {
+  fill: #faad14;
+  stroke: #d48806;
+  stroke-width: 1;
+  transition: all 0.2s ease;
+}
+
+.role-hired:hover {
+  fill: #ffc53d;
+  cursor: pointer;
+  stroke-width: 2;
+}
+
+.role-incremental {
+  fill: #95de64;
+  stroke: #73d13d;
+  stroke-width: 1;
+  transition: all 0.2s ease;
+}
+
+.role-incremental:hover {
+  fill: #b7eb8f;
+  cursor: pointer;
+  stroke-width: 2;
+}
+
+.role-backfill {
+  fill: #d3adf7;
+  stroke: #b37feb;
+  stroke-width: 1;
+  transition: all 0.2s ease;
+}
+
+.role-backfill:hover {
+  fill: #efdbff;
+  cursor: pointer;
+  stroke-width: 2;
+}
+
+.role-proposed {
+  fill: #69b1ff;
+  stroke: #4096ff;
+  stroke-width: 1;
+  transition: all 0.2s ease;
+}
+
+.role-proposed:hover {
+  fill: #91caff;
+  cursor: pointer;
+  stroke-width: 2;
+}
+
+.role-text {
+  font-size: 14px;
+  font-weight: 500;
+  fill: #000000;
+  pointer-events: none;
+}
+
+.dark-theme .role-text {
+  fill: #000000;
+}
+
+.legend-text {
+  font-size: 12px;
+  font-weight: 500;
+  fill: #000000;
+  pointer-events: none;
+}
+
+.dark-theme .legend-text {
+  fill: #000000;
+}
+
+/* Matrix Layout Styles */
+.main-title {
+  font-size: 24px;
+  font-weight: 700;
+  fill: #000000;
+}
+
+.dark-theme .main-title {
+  fill: #ffffff;
+}
+
+.location-box {
+  fill: #f5f5f5;
+  stroke: #8c8c8c;
+  stroke-width: 2;
+}
+
+.dark-theme .location-box {
+  fill: #262626;
+  stroke: #595959;
+}
+
+.location-label {
+  font-size: 15px;
+  font-weight: 600;
+  fill: #000000;
+}
+
+.dark-theme .location-label {
+  fill: #ffffff;
+}
+
+.team-name {
+  font-size: 14px;
+  font-weight: 600;
+  fill: #000000;
+}
+
+.dark-theme .team-name {
+  fill: #ffffff;
+}
+
+.role-label {
+  fill: #ffffff;
+  stroke: #595959;
+  stroke-width: 1;
+}
+
+.dark-theme .role-label {
+  fill: #434343;
+  stroke: #8c8c8c;
+}
+
+.connection-line {
+  stroke: #d9d9d9;
+  stroke-width: 1;
+  stroke-dasharray: 5, 5;
+  opacity: 0.5;
+}
+
+.dark-theme .connection-line {
+  stroke: #434343;
+}

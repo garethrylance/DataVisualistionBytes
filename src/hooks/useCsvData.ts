@@ -1,7 +1,7 @@
 import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import Papa from 'papaparse';
 
-interface UseCsvDataOptions<T = any> extends Omit<UseQueryOptions<T[], Error>, 'queryKey' | 'queryFn'> {
+interface UseCsvDataOptions<T = Record<string, unknown>> extends Omit<UseQueryOptions<T[], Error>, 'queryKey' | 'queryFn'> {
   /**
    * Whether to parse the first row as headers
    */
@@ -9,7 +9,7 @@ interface UseCsvDataOptions<T = any> extends Omit<UseQueryOptions<T[], Error>, '
   /**
    * Custom transform function to apply to each row
    */
-  transform?: (row: any) => T;
+  transform?: (row: Record<string, unknown>) => T;
 }
 
 /**
@@ -31,7 +31,7 @@ interface UseCsvDataOptions<T = any> extends Omit<UseQueryOptions<T[], Error>, '
  * });
  * ```
  */
-export function useCsvData<T = any>(
+export function useCsvData<T = Record<string, unknown>>(
   csvUrl: string,
   options: UseCsvDataOptions<T> = {}
 ) {

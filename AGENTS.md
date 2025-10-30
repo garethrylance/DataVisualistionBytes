@@ -32,6 +32,13 @@ When working on this project, you must:
 - **D3.js**: Data-driven visualization library
 - **styled-components**: CSS-in-JS styling solution
 
+### Development Scripts
+- `npm run dev` - Start development server on default port (5173)
+- `npm run review` - Start development server on port 5174 (for user review only, not for agent use)
+- `npm run build` - Build production bundle
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint checks
+
 ### Component Architecture
 - **App**: Main application component with routing configuration
 - **AppLayout**: ConfigProvider wrapper for Ant Design theming

@@ -5,6 +5,7 @@ import {
   HomeOutlined,
   FileTextOutlined,
   TableOutlined,
+  ApartmentOutlined,
 } from '@ant-design/icons';
 
 const StyledMenu = styled(Menu)`
@@ -31,6 +32,11 @@ const Sidebar = () => {
       key: '/test2',
       icon: <FileTextOutlined />,
       label: 'Test2',
+    },
+    {
+      key: '/org-chart',
+      icon: <ApartmentOutlined />,
+      label: 'Org Chart',
     },
   ];
 

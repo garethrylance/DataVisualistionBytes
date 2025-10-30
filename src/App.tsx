@@ -4,9 +4,11 @@ import styled from 'styled-components';
 import AppLayout from './components/Layout/AppLayout';
 import Header from './components/Layout/Header';
 import Sidebar from './components/Layout/Sidebar';
+import { OrganizationDataProvider } from './contexts/OrganizationDataContext';
 import Home from './pages/Home';
 import CsvDemo from './pages/Test1';
 import Test2 from './pages/Test2';
+import OrganizationChart from './pages/OrganizationChart';
 
 const { Content, Sider } = Layout;
 
@@ -25,21 +27,24 @@ const StyledContent = styled(Content)`
 function App() {
   return (
     <AppLayout>
-      <StyledLayout>
-        <Header />
-        <Layout>
-          <StyledSider width={200}>
-            <Sidebar />
-          </StyledSider>
-          <StyledContent>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/test1" element={<CsvDemo />} />
-              <Route path="/test2" element={<Test2 />} />
-            </Routes>
-          </StyledContent>
-        </Layout>
-      </StyledLayout>
+      <OrganizationDataProvider>
+        <StyledLayout>
+          <Header />
+          <Layout>
+            <StyledSider width={200}>
+              <Sidebar />
+            </StyledSider>
+            <StyledContent>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/test1" element={<CsvDemo />} />
+                <Route path="/test2" element={<Test2 />} />
+                <Route path="/org-chart" element={<OrganizationChart />} />
+              </Routes>
+            </StyledContent>
+          </Layout>
+        </StyledLayout>
+      </OrganizationDataProvider>
     </AppLayout>
   );
 }
