@@ -173,9 +173,11 @@ const OrganizationChart = () => {
     const locationSpacing = 20;
     const oxfordBoxWidth = 110;
 
-    const numTeams = 5; // Pantheon, EOS Application, Flex Explorer, Chronos, Origin
+    // Derive number of teams and locations from data
+    const numTeams = Math.max(...orgData.map(location => location.teams.length), 0);
+    const numLocations = orgData.length;
     const totalWidth = margin.left + (numTeams * (teamWidth + teamSpacing)) + margin.right + 200;
-    const totalHeight = margin.top + (2 * locationHeight) + locationSpacing + margin.bottom;
+    const totalHeight = margin.top + (numLocations * locationHeight) + ((numLocations - 1) * locationSpacing) + margin.bottom;
 
     // Create SVG
     const svg = d3.select(svgRef.current)
