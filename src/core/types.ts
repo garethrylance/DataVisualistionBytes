@@ -30,6 +30,7 @@ export interface Role {
   id: string;
   label: string;
   status: Status;
+  names: string[];
 }
 
 /**

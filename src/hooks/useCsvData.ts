@@ -59,12 +59,12 @@ export function useCsvData<T = Record<string, unknown>>(
             }
 
             const data = transform
-              ? results.data.map(transform)
+              ? (results.data as Record<string, unknown>[]).map(transform)
               : results.data as T[];
 
             resolve(data);
           },
-          error: (error) => {
+          error: (error: Error) => {
             reject(new Error(`CSV parsing error: ${error.message}`));
           },
         });

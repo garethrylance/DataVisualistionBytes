@@ -14,6 +14,3 @@ export * from './parsers/csvParser';
 
 // Transformers
 export * from './transformers/orgDataTransformer';
-
-// Utilities
-export * from './utils/rowExpansion';

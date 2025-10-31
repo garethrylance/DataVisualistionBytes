@@ -16,23 +16,33 @@ export interface TransformResult {
  * @returns TransformResult with locations and special roles grouped by location
  */
 export function transformOrgDataToLocations(data: OrgDataRow[]): TransformResult {
-  const dataByLocation = new Map<string, Map<string, Role[]>>();
-  const specialRolesByLocation = new Map<string, Role[]>();
+  const dataByLocation = new Map<string, Map<string, Map<string, Role>>>();
+  const specialRolesByLocation = new Map<string, Map<string, Role>>();
 
-  // Group data by location and team
-  data.forEach((row, index) => {
-    const { Location: location, Team: team, RoleLabel: roleLabel, Status: status } = row;
+  // Group data by location, team, role, and status
+  data.forEach((row) => {
+    const { Location: location, Team: team, RoleLabel: roleLabel, Status: status, Name: name } = row;
+    const roleKey = `${roleLabel}-${status}`;
 
     // If team is blank/empty, treat as special role for that location
     if (!team || team === '') {
       if (!specialRolesByLocation.has(location)) {
-        specialRolesByLocation.set(location, []);
+        specialRolesByLocation.set(location, new Map());
       }
-      specialRolesByLocation.get(location)!.push({
-        id: `${location}-special-${index}`,
-        label: roleLabel,
-        status
-      });
+
+      const specialRoles = specialRolesByLocation.get(location)!;
+      if (!specialRoles.has(roleKey)) {
+        specialRoles.set(roleKey, {
+          id: `${location}-special-${roleKey}`,
+          label: roleLabel,
+          status,
+          names: []
+        });
+      }
+
+      if (name) {
+        specialRoles.get(roleKey)!.names.push(name);
+      }
       return;
     }
 
@@ -43,28 +53,42 @@ export function transformOrgDataToLocations(data: OrgDataRow[]): TransformResult
 
     const locationTeams = dataByLocation.get(location)!;
     if (!locationTeams.has(team)) {
-      locationTeams.set(team, []);
+      locationTeams.set(team, new Map());
     }
 
-    const roles = locationTeams.get(team)!;
-    roles.push({
-      id: `${location}-${team}-${index}`,
-      label: roleLabel,
-      status
-    });
+    const teamRoles = locationTeams.get(team)!;
+    if (!teamRoles.has(roleKey)) {
+      teamRoles.set(roleKey, {
+        id: `${location}-${team}-${roleKey}`,
+        label: roleLabel,
+        status,
+        names: []
+      });
+    }
+
+    if (name) {
+      teamRoles.get(roleKey)!.names.push(name);
+    }
   });
 
   // Convert to Location[] format
   const locations: Location[] = [];
   dataByLocation.forEach((teams, locationName) => {
     const teamColumns: TeamColumn[] = [];
-    teams.forEach((roles, teamName) => {
+    teams.forEach((roleMap, teamName) => {
+      const roles = Array.from(roleMap.values());
       teamColumns.push({ name: teamName, roles });
     });
     locations.push({ name: locationName, teams: teamColumns });
   });
 
-  return { locations, specialRolesByLocation };
+  // Convert special roles to array format
+  const specialRolesResult = new Map<string, Role[]>();
+  specialRolesByLocation.forEach((roleMap, location) => {
+    specialRolesResult.set(location, Array.from(roleMap.values()));
+  });
+
+  return { locations, specialRolesByLocation: specialRolesResult };
 }
 
 /**

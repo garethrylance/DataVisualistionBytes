@@ -262,12 +262,16 @@ const OrganizationChart = () => {
             .attr('rx', 4)
             .attr('class', `role-${role.status}`);
 
+          const roleText = role.names.length > 0
+            ? `${role.label} (${role.names.length})`
+            : role.label;
+
           specialGroup.append('text')
             .attr('x', oxfordBoxWidth / 2)
             .attr('y', roleY + roleHeight / 2 + 5)
             .attr('text-anchor', 'middle')
             .attr('class', 'role-text')
-            .text(role.label);
+            .text(roleText);
         });
       }
     });
@@ -321,12 +325,16 @@ const OrganizationChart = () => {
             .attr('rx', 4)
             .attr('class', `role-${role.status}`);
 
+          const roleText = role.names.length > 0
+            ? `${role.label} (${role.names.length})`
+            : role.label;
+
           teamGroup.append('text')
             .attr('x', teamWidth / 2)
             .attr('y', roleY + roleHeight / 2 + 5)
             .attr('text-anchor', 'middle')
             .attr('class', 'role-text')
-            .text(role.label);
+            .text(roleText);
         });
       });
     });
