@@ -54,25 +54,36 @@ function MyComponent() {
 Ant Design components automatically respond to theme changes through `ConfigProvider`.
 
 #### Styled Components with Theme
-For styled-components that need to respond to theme:
+For styled-components that need to respond to theme, use Ant Design's theme tokens:
 
 ```typescript
 import styled from 'styled-components';
-import { useTheme } from '../contexts/ThemeContext';
+import { theme } from 'antd';
 
-const ThemedContainer = styled.div<{ $isDark: boolean }>`
-  background-color: ${props => props.$isDark ? '#1f1f1f' : '#ffffff'};
-  color: ${props => props.$isDark ? '#ffffff' : '#000000'};
+const ThemedContainer = styled.div`
+  background-color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorBgContainer;
+  }};
+  color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorText;
+  }};
   padding: 24px;
   border-radius: 8px;
 `;
 
-function MyComponent() {
-  const { theme } = useTheme();
+const Title = styled.h1`
+  color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorText;
+  }};
+`;
 
+function MyComponent() {
   return (
-    <ThemedContainer $isDark={theme === 'dark'}>
-      Content
+    <ThemedContainer>
+      <Title>Content</Title>
     </ThemedContainer>
   );
 }

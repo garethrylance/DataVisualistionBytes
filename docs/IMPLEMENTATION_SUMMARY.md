@@ -98,11 +98,16 @@ App.tsx (routing and layout)
 ## 4. Enhanced Styling System
 
 ### Styled-Components with Theme Support:
-All page components now support theming:
+All page components now support theming using Ant Design's theme tokens:
 
 ```tsx
-const Title = styled.h1<{ $isDark: boolean }>`
-  color: ${props => props.$isDark ? '#ffffff' : '#001529'};
+import { theme } from 'antd';
+
+const Title = styled.h1`
+  color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorText;
+  }};
   margin-bottom: 16px;
 `;
 ```

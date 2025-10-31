@@ -1,34 +1,16 @@
-import { Layout, Switch } from 'antd';
+import { Layout, Switch, Typography, Space } from 'antd';
 import { BulbOutlined, BulbFilled } from '@ant-design/icons';
 import styled from 'styled-components';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const { Header: AntHeader } = Layout;
+const { Title: AntTitle, Text } = Typography;
 
 const StyledHeader = styled(AntHeader)`
-  background-color: #001529;
-  color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
-`;
 
-const Title = styled.h1`
-  color: white;
-  margin: 0;
-  font-size: 20px;
-`;
-
-const ThemeToggleContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-`;
-
-const ThemeLabel = styled.span`
-  color: white;
-  font-size: 14px;
 `;
 
 const Header = () => {
@@ -37,17 +19,19 @@ const Header = () => {
 
   return (
     <StyledHeader>
-      <Title>Development Guidelines</Title>
-      <ThemeToggleContainer>
-        <BulbOutlined style={{ color: 'white', fontSize: '18px' }} />
+      <AntTitle level={3} >
+        Development Guidelines
+      </AntTitle>
+      <Space size="middle">
+
         <Switch
           checked={isDark}
           onChange={toggleTheme}
           checkedChildren={<BulbFilled />}
           unCheckedChildren={<BulbOutlined />}
         />
-        <ThemeLabel>{isDark ? 'Dark' : 'Light'}</ThemeLabel>
-      </ThemeToggleContainer>
+        <Text >{isDark ? 'Dark' : 'Light'}</Text>
+      </Space>
     </StyledHeader>
   );
 };

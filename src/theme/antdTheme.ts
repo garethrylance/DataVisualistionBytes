@@ -14,7 +14,7 @@ export const lightTheme: ThemeConfig = {
   },
   components: {
     Layout: {
-      headerBg: '#001529',
+      headerBg: '#ffffff',
       siderBg: '#ffffff',
       bodyBg: '#f0f2f5',
     },
@@ -41,7 +41,7 @@ export const darkTheme: ThemeConfig = {
   },
   components: {
     Layout: {
-      headerBg: '#001529',
+      headerBg: '#1f1f1f',
       siderBg: '#1f1f1f',
       bodyBg: '#000000',
     },

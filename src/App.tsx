@@ -1,13 +1,11 @@
 import { Layout } from 'antd';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import styled from 'styled-components';
 import AppLayout from './components/Layout/AppLayout';
 import Header from './components/Layout/Header';
 import Sidebar from './components/Layout/Sidebar';
 import { OrganizationDataProvider } from './contexts/OrganizationDataContext';
-import Home from './pages/Home';
-import CsvDemo from './pages/Test1';
-import Test2 from './pages/Test2';
+import OrgData from './pages/OrgData';
 import OrganizationChart from './pages/OrganizationChart';
 
 const { Content, Sider } = Layout;
@@ -17,11 +15,11 @@ const StyledLayout = styled(Layout)`
 `;
 
 const StyledSider = styled(Sider)`
-  background: #fff;
+
 `;
 
 const StyledContent = styled(Content)`
-  padding: 24px;
+
 `;
 
 function App() {
@@ -36,10 +34,9 @@ function App() {
             </StyledSider>
             <StyledContent>
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/test1" element={<CsvDemo />} />
-                <Route path="/test2" element={<Test2 />} />
+                <Route path="/org-data" element={<OrgData />} />
                 <Route path="/org-chart" element={<OrganizationChart />} />
+                <Route path="*" element={<Navigate to="/org-chart" replace />} />
               </Routes>
             </StyledContent>
           </Layout>

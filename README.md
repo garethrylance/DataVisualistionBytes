@@ -110,21 +110,38 @@ function MyComponent() {
 
 ### Styled-Components
 
-This project uses **styled-components** for CSS-in-JS styling. All styled components should support theming by accepting theme-aware props or using Ant Design's ConfigProvider.
+This project uses **styled-components** for CSS-in-JS styling. All styled components should support theming by using Ant Design's theme tokens via `theme.useToken()`.
 
 **Quick Example:**
 ```tsx
 import styled from 'styled-components';
-import { useTheme } from '../contexts/ThemeContext';
+import { theme } from 'antd';
 
-const Container = styled.div<{ $isDark: boolean }>`
-  background-color: ${props => props.$isDark ? '#1f1f1f' : '#ffffff'};
-  color: ${props => props.$isDark ? '#ffffff' : '#000000'};
+const Container = styled.div`
+  background-color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorBgContainer;
+  }};
+  color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorText;
+  }};
+  padding: 20px;
+`;
+
+const Title = styled.h1`
+  color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorText;
+  }};
 `;
 
 function MyComponent() {
-  const { theme } = useTheme();
-  return <Container $isDark={theme === 'dark'}>Content</Container>;
+  return (
+    <Container>
+      <Title>Content</Title>
+    </Container>
+  );
 }
 ```
 

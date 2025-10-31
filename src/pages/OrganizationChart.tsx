@@ -4,31 +4,15 @@ import { Card, Button, Space } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
 import { useTheme } from '../contexts/ThemeContext';
 import { useOrganizationData } from '../contexts/OrganizationDataContext';
+import { Status, Role } from '../core/types';
+import { transformOrgDataToLocations } from '../core/transformers/orgDataTransformer';
 import * as d3 from 'd3';
-
-interface Role {
-  id: string;
-  label: string;
-  status: 'hired' | 'incremental' | 'backfill' | 'proposed';
-}
-
-interface TeamColumn {
-  name: string;
-  roles: Role[];
-}
-
-interface Location {
-  name: string;
-  teams: TeamColumn[];
-}
 
 const Container = styled.div`
   padding: 24px;
 `;
 
-const VisualizationCard = styled(Card) <{ $isDark: boolean }>`
-  background-color: ${props => props.$isDark ? '#1f1f1f' : '#ffffff'};
-
+const VisualizationCard = styled(Card)`
   .ant-card-body {
     padding: 0;
     overflow-x: auto;
@@ -46,67 +30,13 @@ const OrganizationChart = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const svgRef = useRef<SVGSVGElement>(null);
-  const { csvData } = useOrganizationData();
+  const { data } = useOrganizationData();
 
-  // Parse CSV helper function
-  const parseCSV = (csv: string): { locations: Location[], specialRolesByLocation: Map<string, Role[]> } => {
-    const lines = csv.trim().split('\n');
-
-    // Expected format: Location,Team,RoleLabel,Status
-    const dataByLocation = new Map<string, Map<string, Role[]>>();
-    const specialRolesByLocation = new Map<string, Role[]>();
-
-    for (let i = 1; i < lines.length; i++) {
-      const values = lines[i].split(',').map(v => v.trim());
-      if (values.length < 4) continue;
-
-      const [location, team, roleLabel, status] = values;
-
-      // If team is blank/empty, treat as special role for that location
-      if (!team || team === '') {
-        if (!specialRolesByLocation.has(location)) {
-          specialRolesByLocation.set(location, []);
-        }
-        specialRolesByLocation.get(location)!.push({
-          id: `${location}-special-${i}`,
-          label: roleLabel,
-          status: status as 'hired' | 'incremental' | 'backfill' | 'proposed'
-        });
-        continue;
-      }
-
-      if (!dataByLocation.has(location)) {
-        dataByLocation.set(location, new Map());
-      }
-
-      const locationTeams = dataByLocation.get(location)!;
-      if (!locationTeams.has(team)) {
-        locationTeams.set(team, []);
-      }
-
-      const roles = locationTeams.get(team)!;
-      roles.push({
-        id: `${location}-${team}-${i}`,
-        label: roleLabel,
-        status: status as 'hired' | 'incremental' | 'backfill' | 'proposed'
-      });
-    }
-
-    // Convert to Location[] format
-    const locations: Location[] = [];
-    dataByLocation.forEach((teams, locationName) => {
-      const teamColumns: TeamColumn[] = [];
-      teams.forEach((roles, teamName) => {
-        teamColumns.push({ name: teamName, roles });
-      });
-      locations.push({ name: locationName, teams: teamColumns });
-    });
-
-    return { locations, specialRolesByLocation };
-  };
-
-  // Parse CSV data into organization structure
-  const { locations: orgData, specialRolesByLocation } = useMemo(() => parseCSV(csvData), [csvData]);
+  // Transform OrgDataRow[] into Location structure for visualization
+  const { locations: orgData, specialRolesByLocation } = useMemo(
+    () => transformOrgDataToLocations(data),
+    [data]
+  );
 
   const getStyleString = () => {
     return `
@@ -273,10 +203,10 @@ const OrganizationChart = () => {
       .attr('transform', `translate(${margin.left}, 20)`);
 
     const legendData = [
-      { status: 'hired', label: 'Hired' },
-      { status: 'incremental', label: 'Incremental' },
-      { status: 'backfill', label: 'Backfill' },
-      { status: 'proposed', label: 'Proposed' }
+      { status: Status.Hired, label: 'Hired' },
+      { status: Status.Incremental, label: 'Incremental' },
+      { status: Status.Backfill, label: 'Backfill' },
+      { status: Status.Proposed, label: 'Proposed' }
     ];
 
     legendData.forEach((item, i) => {
@@ -415,7 +345,7 @@ const OrganizationChart = () => {
           </Button>
         </Space>
       </ExportButtonContainer>
-      <VisualizationCard $isDark={isDark}>
+      <VisualizationCard>
         <svg ref={svgRef}></svg>
       </VisualizationCard>
     </Container>

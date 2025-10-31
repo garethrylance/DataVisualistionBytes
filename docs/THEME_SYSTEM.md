@@ -126,19 +126,26 @@ All Ant Design components automatically receive theme:
 </ConfigProvider>
 ```
 
-### Method 2: Styled-Components with Props
+### Method 2: Styled-Components with Theme Tokens
 
-Pass theme as prop to styled-components:
+Use Ant Design's theme tokens in styled-components:
 
 ```tsx
-const ThemedDiv = styled.div<{ $isDark: boolean }>`
-  background: ${p => p.$isDark ? '#1f1f1f' : '#ffffff'};
-  color: ${p => p.$isDark ? '#ffffff' : '#000000'};
+import { theme } from 'antd';
+
+const ThemedDiv = styled.div`
+  background: ${() => {
+    const { token } = theme.useToken();
+    return token.colorBgContainer;
+  }};
+  color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorText;
+  }};
 `;
 
 function MyComponent() {
-  const { theme } = useTheme();
-  return <ThemedDiv $isDark={theme === 'dark'}>Content</ThemedDiv>;
+  return <ThemedDiv>Content</ThemedDiv>;
 }
 ```
 
@@ -233,16 +240,21 @@ Body:       #000000  (Black)
    const { theme } = useTheme();
    ```
 
-2. **Use Ant Design tokens** when possible
+2. **Use Ant Design tokens** for styled-components
    ```tsx
-   token: { colorPrimary: '#1890ff' }
+   import { theme } from 'antd';
+
+   const Box = styled.div`
+     color: ${() => {
+       const { token } = theme.useToken();
+       return token.colorText;
+     }};
+   `;
    ```
 
 3. **Test both themes** when creating components
 
-4. **Use semantic prop names** like `$isDark` instead of `$theme`
-
-5. **Leverage ConfigProvider** for Ant Design components
+4. **Leverage ConfigProvider** for Ant Design components
 
 ### ❌ DON'T:
 
@@ -251,11 +263,19 @@ Body:       #000000  (Black)
    // Bad
    const Box = styled.div`
      background: #ffffff;
+     color: #000000;
    `;
 
    // Good
-   const Box = styled.div<{ $isDark: boolean }>`
-     background: ${p => p.$isDark ? '#1f1f1f' : '#ffffff'};
+   const Box = styled.div`
+     background: ${() => {
+       const { token } = theme.useToken();
+       return token.colorBgContainer;
+     }};
+     color: ${() => {
+       const { token } = theme.useToken();
+       return token.colorText;
+     }};
    `;
    ```
 

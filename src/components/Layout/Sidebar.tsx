@@ -2,8 +2,6 @@ import { Menu } from 'antd';
 import { useNavigate, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
 import {
-  HomeOutlined,
-  FileTextOutlined,
   TableOutlined,
   ApartmentOutlined,
 } from '@ant-design/icons';
@@ -19,25 +17,16 @@ const Sidebar = () => {
 
   const menuItems = [
     {
-      key: '/',
-      icon: <HomeOutlined />,
-      label: 'Home',
-    },
-    {
-      key: '/test1',
-      icon: <TableOutlined />,
-      label: 'CSV Demo',
-    },
-    {
-      key: '/test2',
-      icon: <FileTextOutlined />,
-      label: 'Test2',
-    },
-    {
       key: '/org-chart',
       icon: <ApartmentOutlined />,
       label: 'Org Chart',
     },
+    {
+      key: '/org-data',
+      icon: <TableOutlined />,
+      label: 'Org Data',
+    },
+
   ];
 
   const handleMenuClick = ({ key }: { key: string }) => {

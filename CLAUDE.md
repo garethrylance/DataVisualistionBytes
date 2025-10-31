@@ -1,6 +1,7 @@
 # Agent Development Guidelines
 
 This file contains guidelines and requirements for AI agents working on this project.
+Your name is Javis
 
 ## Table of Contents
 - [Core Requirements](#core-requirements)
@@ -20,7 +21,9 @@ When working on this project, you must:
 - Use the Ant Design (antd) design system for UI components
 - Use styled-components for managing CSS styles
 - Follow TypeScript best practices and maintain type safety
-- Commit all changes to git with clear, descriptive commit messages
+- Check for lint errors after changes
+- Commit all changes to git with clear, descriptive commit messages at the end of any task
+
 
 ## Technology Stack
 
@@ -48,23 +51,50 @@ When working on this project, you must:
 
 ## Styling Guidelines
 
+### Ant Design Components First
+**Prefer Ant Design's built-in components over custom styled components:**
+- Use `Typography.Title`, `Typography.Text`, and `Typography.Paragraph` instead of styled `h1`, `p`, or `span` elements
+- Use `Space`, `Flex`, and `Grid` for layout instead of custom styled divs
+- Use `Button`, `Input`, `Card`, etc. from Ant Design's component library
+- Only use styled-components when you need to extend or customize Ant Design components
+
+**Typography Components:**
+```tsx
+import { Typography, Space } from 'antd';
+
+const { Title, Text, Paragraph } = Typography;
+
+function MyComponent() {
+  return (
+    <Space direction="vertical" size="large">
+      <Title level={2}>Page Title</Title>
+      <Paragraph>
+        This is a paragraph using Ant Design's Typography component.
+      </Paragraph>
+      <Text type="secondary">Secondary text</Text>
+    </Space>
+  );
+}
+```
+
 ### Styled-Components Usage
-This project uses **styled-components** for managing CSS styles.
+This project uses **styled-components** for managing CSS styles when Ant Design components need customization.
 
 **Best Practices:**
+- **Prefer Ant Design components** over creating custom styled components
 - Define styled components at the top of each component file, after imports
 - Use TypeScript with styled-components for type safety
 - Extend Ant Design components with styled-components using `styled(Component)`
 - Keep D3 SVG element styles in global CSS (`index.css`) since they're dynamically created
 - Use template literals for styled-component definitions
-- Leverage props for dynamic styling when needed
-- Use the `$` prefix for transient props (e.g., `$isDark`) to prevent them from being passed to DOM
+- **Use Ant Design's theme tokens** for dynamic styling instead of passing props
+- Access theme tokens via `theme.useToken()` from the `antd` package
+- Minimize inline styles - only use when necessary (e.g., white text on dark backgrounds)
 
 **Example Pattern:**
 ```tsx
 import styled from 'styled-components';
-import { Button } from 'antd';
-import { useTheme } from '../contexts/ThemeContext';
+import { Button, theme } from 'antd';
 
 const StyledButton = styled(Button)`
   background-color: #1890ff;
@@ -75,17 +105,28 @@ const StyledButton = styled(Button)`
   }
 `;
 
-const Container = styled.div<{ $isDark: boolean }>`
+const Container = styled.div`
   display: flex;
   flex-direction: column;
   padding: 20px;
-  background-color: ${props => props.$isDark ? '#1f1f1f' : '#ffffff'};
+  background-color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorBgContainer;
+  }};
+`;
+
+const Title = styled.h1`
+  color: ${() => {
+    const { token } = theme.useToken();
+    return token.colorText;
+  }};
+  margin-bottom: 16px;
 `;
 
 function MyComponent() {
-  const { theme } = useTheme();
   return (
-    <Container $isDark={theme === 'dark'}>
+    <Container>
+      <Title>My Title</Title>
       <StyledButton>Click me</StyledButton>
     </Container>
   );
