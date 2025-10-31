@@ -1,4 +1,4 @@
-import { useEffect, useRef, useMemo } from 'react';
+import { useEffect, useRef, useMemo, useState, useCallback } from 'react';
 import styled from 'styled-components';
 import { Card, Button, Space } from 'antd';
 import { DownloadOutlined } from '@ant-design/icons';
@@ -32,11 +32,27 @@ const OrganizationChart = () => {
   const svgRef = useRef<SVGSVGElement>(null);
   const { data } = useOrganizationData();
 
+  // State to track which roles are expanded (showing names)
+  // Key format: "locationIndex-teamIndex-roleIndex" or "special-locationIndex-roleIndex"
+  const [expandedRoles, setExpandedRoles] = useState<Set<string>>(new Set());
+
   // Transform OrgDataRow[] into Location structure for visualization
   const { locations: orgData, specialRolesByLocation } = useMemo(
     () => transformOrgDataToLocations(data),
     [data]
   );
+
+  const toggleRoleExpansion = useCallback((key: string) => {
+    setExpandedRoles(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(key)) {
+        newSet.delete(key);
+      } else {
+        newSet.add(key);
+      }
+      return newSet;
+    });
+  }, []);
 
   const getStyleString = () => {
     return `
@@ -59,6 +75,11 @@ const OrganizationChart = () => {
         .dark-theme .team-name { fill: #ffffff; }
         .connection-line { stroke: #d9d9d9; stroke-width: 1; stroke-dasharray: 5, 5; opacity: 0.5; }
         .dark-theme .connection-line { stroke: #434343; }
+        .expand-icon { font-size: 12px; font-weight: bold; fill: #000000; cursor: pointer; user-select: none; }
+        .dark-theme .expand-icon { fill: #000000; }
+        .name-text { font-size: 11px; fill: #262626; }
+        .dark-theme .name-text { fill: #d9d9d9; }
+        .role-clickable { cursor: pointer; }
       </style>
     `;
   };
@@ -169,9 +190,19 @@ const OrganizationChart = () => {
     const teamSpacing = 10;
     const roleHeight = 36;
     const roleSpacing = 6;
+    const nameHeight = 16;
+    const nameSpacing = 2;
     const locationHeight = 300;
     const locationSpacing = 20;
     const oxfordBoxWidth = 110;
+
+    // Helper function to calculate height for a role (including names if expanded)
+    const getRoleHeight = (role: Role, roleKey: string): number => {
+      if (!expandedRoles.has(roleKey) || role.names.length === 0) {
+        return roleHeight;
+      }
+      return roleHeight + (role.names.length * (nameHeight + nameSpacing)) + nameSpacing;
+    };
 
     // Derive number of teams and locations from data
     const numTeams = Math.max(...orgData.map(location => location.teams.length), 0);
@@ -253,27 +284,61 @@ const OrganizationChart = () => {
           .attr('class', 'location-label')
           .text(location.name);
 
+        let currentY = 50;
         locationSpecialRoles.forEach((role: Role, i: number) => {
-          const roleY = 50 + i * (roleHeight + roleSpacing + 10);
+          const roleKey = `special-${locIndex}-${i}`;
+          const isExpanded = expandedRoles.has(roleKey);
+          const currentRoleHeight = getRoleHeight(role, roleKey);
 
-          specialGroup.append('rect')
+          // Role group
+          const roleGroup = specialGroup.append('g')
+            .attr('class', 'role-clickable');
+
+          roleGroup.append('rect')
             .attr('x', 8)
-            .attr('y', roleY)
+            .attr('y', currentY)
             .attr('width', oxfordBoxWidth - 16)
-            .attr('height', roleHeight)
+            .attr('height', currentRoleHeight)
             .attr('rx', 4)
-            .attr('class', `role-${role.status}`);
+            .attr('class', `role-${role.status}`)
+            .on('click', () => toggleRoleExpansion(roleKey));
 
           const roleText = role.names.length > 0
             ? `${role.label} (${role.names.length})`
             : role.label;
 
-          specialGroup.append('text')
+          // Expand/collapse icon (only if there are names)
+          if (role.names.length > 0) {
+            roleGroup.append('text')
+              .attr('x', 18)
+              .attr('y', currentY + roleHeight / 2 + 5)
+              .attr('class', 'expand-icon')
+              .text(isExpanded ? '▼' : '▶')
+              .on('click', () => toggleRoleExpansion(roleKey));
+          }
+
+          roleGroup.append('text')
             .attr('x', oxfordBoxWidth / 2)
-            .attr('y', roleY + roleHeight / 2 + 5)
+            .attr('y', currentY + roleHeight / 2 + 5)
             .attr('text-anchor', 'middle')
             .attr('class', 'role-text')
-            .text(roleText);
+            .text(roleText)
+            .on('click', () => toggleRoleExpansion(roleKey));
+
+          // Render names if expanded
+          if (isExpanded && role.names.length > 0) {
+            role.names.forEach((name, nameIndex) => {
+              const nameY = currentY + roleHeight + nameSpacing + (nameIndex * (nameHeight + nameSpacing));
+              roleGroup.append('text')
+                .attr('x', 20)
+                .attr('y', nameY + 12)
+                .attr('class', 'name-text')
+                .text(`• ${name}`)
+                .on('click', () => toggleRoleExpansion(roleKey));
+            });
+          }
+
+          currentY += currentRoleHeight + roleSpacing + 10;
         });
       }
     });
@@ -318,32 +383,66 @@ const OrganizationChart = () => {
         }
 
         // Roles
+        let currentRoleY = 15;
         team.roles.forEach((role, roleIndex) => {
-          const roleY = 15 + roleIndex * (roleHeight + roleSpacing);
+          const roleKey = `${locIndex}-${teamIndex}-${roleIndex}`;
+          const isExpanded = expandedRoles.has(roleKey);
+          const currentRoleHeight = getRoleHeight(role, roleKey);
 
-          teamGroup.append('rect')
+          // Role group
+          const roleGroup = teamGroup.append('g')
+            .attr('class', 'role-clickable');
+
+          roleGroup.append('rect')
             .attr('x', 8)
-            .attr('y', roleY)
+            .attr('y', currentRoleY)
             .attr('width', teamWidth - 16)
-            .attr('height', roleHeight)
+            .attr('height', currentRoleHeight)
             .attr('rx', 4)
-            .attr('class', `role-${role.status}`);
+            .attr('class', `role-${role.status}`)
+            .on('click', () => toggleRoleExpansion(roleKey));
 
           const roleText = role.names.length > 0
             ? `${role.label} (${role.names.length})`
             : role.label;
 
-          teamGroup.append('text')
+          // Expand/collapse icon (only if there are names)
+          if (role.names.length > 0) {
+            roleGroup.append('text')
+              .attr('x', 18)
+              .attr('y', currentRoleY + roleHeight / 2 + 5)
+              .attr('class', 'expand-icon')
+              .text(isExpanded ? '▼' : '▶')
+              .on('click', () => toggleRoleExpansion(roleKey));
+          }
+
+          roleGroup.append('text')
             .attr('x', teamWidth / 2)
-            .attr('y', roleY + roleHeight / 2 + 5)
+            .attr('y', currentRoleY + roleHeight / 2 + 5)
             .attr('text-anchor', 'middle')
             .attr('class', 'role-text')
-            .text(roleText);
+            .text(roleText)
+            .on('click', () => toggleRoleExpansion(roleKey));
+
+          // Render names if expanded
+          if (isExpanded && role.names.length > 0) {
+            role.names.forEach((name, nameIndex) => {
+              const nameY = currentRoleY + roleHeight + nameSpacing + (nameIndex * (nameHeight + nameSpacing));
+              roleGroup.append('text')
+                .attr('x', 20)
+                .attr('y', nameY + 12)
+                .attr('class', 'name-text')
+                .text(`• ${name}`)
+                .on('click', () => toggleRoleExpansion(roleKey));
+            });
+          }
+
+          currentRoleY += currentRoleHeight + roleSpacing;
         });
       });
     });
 
-  }, [isDark, orgData, specialRolesByLocation]);
+  }, [isDark, orgData, specialRolesByLocation, expandedRoles, toggleRoleExpansion]);
 
   return (
     <Container>
