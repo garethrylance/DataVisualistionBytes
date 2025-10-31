@@ -289,9 +289,8 @@ const OrganizationChart = () => {
         const teamGroup = g.append('g')
           .attr('transform', `translate(${teamX}, ${locationY})`);
 
-        // Team background box
-        const maxRoles = Math.max(...orgData.map(loc => loc.teams[teamIndex]?.roles.length || 0));
-        const teamHeight = Math.min(locationHeight - 10, maxRoles * (roleHeight + roleSpacing) + 60);
+        // Team background box - same height as location box
+        const teamHeight = locationHeight - 10;
 
         teamGroup.append('rect')
           .attr('width', teamWidth)
