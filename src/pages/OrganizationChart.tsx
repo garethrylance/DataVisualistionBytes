@@ -301,10 +301,13 @@ const OrganizationChart = () => {
 
         // Team name (only draw once at the top)
         if (locIndex === 0) {
-          // Calculate total roles across all locations for this team
-          const totalRoles = orgData.reduce((sum, loc) => {
+          // Calculate total people across all locations for this team
+          const totalPeople = orgData.reduce((sum, loc) => {
             const teamData = loc.teams[teamIndex];
-            return sum + (teamData?.roles.length || 0);
+            if (!teamData) return sum;
+            // Sum up the number of names in each role
+            const teamTotal = teamData.roles.reduce((roleSum, role) => roleSum + role.names.length, 0);
+            return sum + teamTotal;
           }, 0);
 
           teamGroup.append('text')
@@ -312,7 +315,7 @@ const OrganizationChart = () => {
             .attr('y', -10)
             .attr('text-anchor', 'middle')
             .attr('class', 'team-name')
-            .text(`${team.name} (${totalRoles})`);
+            .text(`${team.name} (${totalPeople})`);
         }
 
         // Roles
