@@ -186,15 +186,15 @@ const OrganizationChart = () => {
 
     // Configuration
     const margin = { top: 80, right: 20, bottom: 20, left: 140 };
-    const teamWidth = 160;
+    const minTeamWidth = 160;
     const teamSpacing = 10;
     const roleHeight = 36;
     const roleSpacing = 6;
     const nameHeight = 16;
     const nameSpacing = 2;
-    const locationHeight = 300;
     const locationSpacing = 20;
-    const oxfordBoxWidth = 110;
+    const minOxfordBoxWidth = 110;
+    const charWidth = 7; // Approximate character width in pixels
 
     // Helper function to calculate height for a role (including names if expanded)
     const getRoleHeight = (role: Role, roleKey: string): number => {
@@ -204,11 +204,89 @@ const OrganizationChart = () => {
       return roleHeight + (role.names.length * (nameHeight + nameSpacing)) + nameSpacing;
     };
 
+    // Calculate maximum name length across all data to determine box width
+    let maxNameLength = 0;
+    orgData.forEach(location => {
+      location.teams.forEach(team => {
+        team.roles.forEach(role => {
+          role.names.forEach(name => {
+            maxNameLength = Math.max(maxNameLength, name.length);
+          });
+        });
+      });
+    });
+
+    specialRolesByLocation.forEach(roles => {
+      roles.forEach(role => {
+        role.names.forEach(name => {
+          maxNameLength = Math.max(maxNameLength, name.length);
+        });
+      });
+    });
+
+    // Calculate dynamic widths based on content
+    // Add padding for icon, bullet, and margins (about 40px)
+    const calculatedWidth = Math.max(minTeamWidth, (maxNameLength * charWidth) + 50);
+    const teamWidth = calculatedWidth;
+    const oxfordBoxWidth = Math.max(minOxfordBoxWidth, calculatedWidth);
+
+    // Helper function to calculate total height for a team's roles
+    const getTeamHeight = (team: { roles: Role[] }, locIndex: number, teamIndex: number): number => {
+      let totalHeight = 15; // Initial padding
+      team.roles.forEach((role, roleIndex) => {
+        const roleKey = `${locIndex}-${teamIndex}-${roleIndex}`;
+        totalHeight += getRoleHeight(role, roleKey) + roleSpacing;
+      });
+      totalHeight += 10; // Bottom padding
+      return totalHeight;
+    };
+
+    // Calculate height needed for special roles in a location
+    const getSpecialBoxHeight = (locIndex: number): number => {
+      const locationSpecialRoles = specialRolesByLocation.get(orgData[locIndex]?.name) || [];
+      if (locationSpecialRoles.length === 0) return 0;
+
+      let totalHeight = 50; // Header space
+      locationSpecialRoles.forEach((role: Role, i: number) => {
+        const roleKey = `special-${locIndex}-${i}`;
+        totalHeight += getRoleHeight(role, roleKey) + roleSpacing + 10;
+      });
+      return totalHeight + 10;
+    };
+
+    // Calculate maximum height needed for each location row
+    const getLocationHeight = (locIndex: number): number => {
+      const location = orgData[locIndex];
+      let maxHeight = 80; // Minimum height
+
+      // Check all teams in this location
+      location.teams.forEach((team, teamIndex) => {
+        const teamHeight = getTeamHeight(team, locIndex, teamIndex);
+        maxHeight = Math.max(maxHeight, teamHeight);
+      });
+
+      // Check special roles box height
+      const specialHeight = getSpecialBoxHeight(locIndex);
+      maxHeight = Math.max(maxHeight, specialHeight);
+
+      return maxHeight;
+    };
+
     // Derive number of teams and locations from data
     const numTeams = Math.max(...orgData.map(location => location.teams.length), 0);
     const numLocations = orgData.length;
+
+    // Calculate cumulative heights for each location
+    const locationHeights: number[] = [];
+    let cumulativeHeight = 0;
+    for (let i = 0; i < numLocations; i++) {
+      const locationHeight = getLocationHeight(i);
+      locationHeights.push(cumulativeHeight);
+      cumulativeHeight += locationHeight + locationSpacing;
+    }
+
     const totalWidth = margin.left + (numTeams * (teamWidth + teamSpacing)) + margin.right + 200;
-    const totalHeight = margin.top + (numLocations * locationHeight) + ((numLocations - 1) * locationSpacing) + margin.bottom;
+    const totalHeight = margin.top + cumulativeHeight + margin.bottom;
 
     // Create SVG
     const svg = d3.select(svgRef.current)
@@ -264,7 +342,8 @@ const OrganizationChart = () => {
     const specialBoxX = -oxfordBoxWidth - 20;
 
     orgData.forEach((location, locIndex) => {
-      const specialBoxY = locIndex * (locationHeight + locationSpacing);
+      const specialBoxY = locationHeights[locIndex];
+      const currentLocationHeight = getLocationHeight(locIndex);
       const locationSpecialRoles = specialRolesByLocation.get(location.name) || [];
 
       if (locationSpecialRoles.length > 0) {
@@ -273,7 +352,7 @@ const OrganizationChart = () => {
 
         specialGroup.append('rect')
           .attr('width', oxfordBoxWidth)
-          .attr('height', locationHeight - 10)
+          .attr('height', currentLocationHeight - 10)
           .attr('rx', 6)
           .attr('class', 'location-box');
 
@@ -345,7 +424,7 @@ const OrganizationChart = () => {
 
     // Draw matrix grid
     orgData.forEach((location, locIndex) => {
-      const locationY = locIndex * (locationHeight + locationSpacing);
+      const locationY = locationHeights[locIndex];
 
       // Draw team columns for this location
       location.teams.forEach((team, teamIndex) => {
@@ -354,8 +433,8 @@ const OrganizationChart = () => {
         const teamGroup = g.append('g')
           .attr('transform', `translate(${teamX}, ${locationY})`);
 
-        // Team background box - same height as location box
-        const teamHeight = locationHeight - 10;
+        // Team background box - calculate height based on roles
+        const teamHeight = getTeamHeight(team, locIndex, teamIndex);
 
         teamGroup.append('rect')
           .attr('width', teamWidth)
