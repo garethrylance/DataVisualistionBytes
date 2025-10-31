@@ -392,7 +392,7 @@ const OrganizationChart = () => {
               .attr('x', 18)
               .attr('y', currentY + roleHeight / 2 + 5)
               .attr('class', 'expand-icon')
-              .text(isExpanded ? '▼' : '▶')
+              .text(isExpanded ? '-' : '+')
               .on('click', () => toggleRoleExpansion(roleKey));
           }
 
@@ -491,7 +491,7 @@ const OrganizationChart = () => {
               .attr('x', 18)
               .attr('y', currentRoleY + roleHeight / 2 + 5)
               .attr('class', 'expand-icon')
-              .text(isExpanded ? '▼' : '▶')
+              .text(isExpanded ? '-' : '+')
               .on('click', () => toggleRoleExpansion(roleKey));
           }
 
