@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { Card, Typography, theme } from 'antd';
-import RoleCellBreakdown from './RoleCellBreakdown';
+import SubTeamRoleCellBreakdown from './SubTeamRoleCellBreakdown';
 import { OrgDataRow } from '../core/types';
 
 const { Text } = Typography;
@@ -84,7 +84,7 @@ export interface OrgSummaryGridProps {
 
 /**
  * Displays organization data in a grid format with locations as rows and teams as columns.
- * Each cell shows a breakdown of roles and counts for that location-team combination.
+ * Each cell shows a breakdown of roles and counts grouped by SubTeam for that location-team combination.
  */
 const OrgSummaryGrid = ({ locations, teams, gridData, onCellClick }: OrgSummaryGridProps) => {
   const handleCellClick = (location: string, team: string, cellData: OrgDataRow[]) => {
@@ -120,7 +120,7 @@ const OrgSummaryGrid = ({ locations, teams, gridData, onCellClick }: OrgSummaryG
                 $hasData={cellData.length > 0}
                 onClick={() => handleCellClick(location, team, cellData)}
               >
-                <RoleCellBreakdown data={cellData} />
+                <SubTeamRoleCellBreakdown data={cellData} />
               </DataCell>
             );
           })
