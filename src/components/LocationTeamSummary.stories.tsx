@@ -33,6 +33,7 @@ const sampleDataWithPeople: OrgDataRow[] = [
   {
     Location: 'San Francisco',
     Team: 'Engineering',
+    SubTeam: 'red',
     RoleLabel: 'Senior Software Engineer',
     Status: Status.Hired,
     Name: 'Alice Johnson',
@@ -40,6 +41,7 @@ const sampleDataWithPeople: OrgDataRow[] = [
   {
     Location: 'San Francisco',
     Team: 'Engineering',
+    SubTeam: 'blue',
     RoleLabel: 'Software Engineer',
     Status: Status.Hired,
     Name: 'Bob Smith',
@@ -47,6 +49,7 @@ const sampleDataWithPeople: OrgDataRow[] = [
   {
     Location: 'San Francisco',
     Team: 'Engineering',
+    SubTeam: 'green',
     RoleLabel: 'Frontend Developer',
     Status: Status.Incremental,
     Name: 'Charlie Brown',
@@ -54,12 +57,14 @@ const sampleDataWithPeople: OrgDataRow[] = [
   {
     Location: 'San Francisco',
     Team: 'Engineering',
+    SubTeam: 'yellow',
     RoleLabel: 'Backend Developer',
     Status: Status.Backfill,
   },
   {
     Location: 'San Francisco',
     Team: 'Engineering',
+    SubTeam: 'red',
     RoleLabel: 'DevOps Engineer',
     Status: Status.Proposed,
   },
@@ -69,18 +74,21 @@ const sampleDataOpenRolesOnly: OrgDataRow[] = [
   {
     Location: 'New York',
     Team: 'Product',
+    SubTeam: 'blue',
     RoleLabel: 'Product Manager',
     Status: Status.Incremental,
   },
   {
     Location: 'New York',
     Team: 'Product',
+    SubTeam: 'green',
     RoleLabel: 'Senior Product Manager',
     Status: Status.Proposed,
   },
   {
     Location: 'New York',
     Team: 'Product',
+    SubTeam: 'red',
     RoleLabel: 'Product Designer',
     Status: Status.Backfill,
   },
@@ -90,6 +98,7 @@ const sampleDataHiredOnly: OrgDataRow[] = [
   {
     Location: 'London',
     Team: 'Design',
+    SubTeam: 'red',
     RoleLabel: 'UX Designer',
     Status: Status.Hired,
     Name: 'Diana Prince',
@@ -97,6 +106,7 @@ const sampleDataHiredOnly: OrgDataRow[] = [
   {
     Location: 'London',
     Team: 'Design',
+    SubTeam: 'blue',
     RoleLabel: 'UI Designer',
     Status: Status.Hired,
     Name: 'Eve Anderson',
@@ -104,6 +114,7 @@ const sampleDataHiredOnly: OrgDataRow[] = [
   {
     Location: 'London',
     Team: 'Design',
+    SubTeam: 'green',
     RoleLabel: 'Design Lead',
     Status: Status.Hired,
     Name: 'Frank Wilson',
@@ -171,6 +182,7 @@ export const LargeTeam: Story = {
       ...Array.from({ length: 8 }, (_, i) => ({
         Location: 'Seattle',
         Team: 'Engineering',
+        SubTeam: ['red', 'blue', 'green', 'yellow'][i % 4],
         RoleLabel: `Engineer ${i + 1}`,
         Status: [Status.Hired, Status.Incremental, Status.Backfill, Status.Proposed][i % 4],
         Name: i < 6 ? `Person ${i + 1}` : undefined,

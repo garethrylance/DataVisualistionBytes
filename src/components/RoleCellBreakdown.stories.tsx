@@ -22,56 +22,56 @@ type Story = StoryObj<typeof meta>;
 // Sample data for stories
 const sampleDataMultipleRoles: OrgDataRow[] = [
   // Software Engineer: 2 hired, 1 incremental = 2/3
-  { Location: 'Seattle', Team: 'Engineering', RoleLabel: 'Software Engineer', Status: Status.Hired, Name: 'Alice Smith' },
-  { Location: 'Seattle', Team: 'Engineering', RoleLabel: 'Software Engineer', Status: Status.Hired, Name: 'Bob Jones' },
-  { Location: 'Seattle', Team: 'Engineering', RoleLabel: 'Software Engineer', Status: Status.Incremental },
+  { Location: 'Seattle', Team: 'Engineering', SubTeam: 'red', RoleLabel: 'Software Engineer', Status: Status.Hired, Name: 'Alice Smith' },
+  { Location: 'Seattle', Team: 'Engineering', SubTeam: 'blue', RoleLabel: 'Software Engineer', Status: Status.Hired, Name: 'Bob Jones' },
+  { Location: 'Seattle', Team: 'Engineering', SubTeam: 'green', RoleLabel: 'Software Engineer', Status: Status.Incremental },
 
   // Senior Engineer: 1 hired, 1 backfill = 1/2
-  { Location: 'Seattle', Team: 'Engineering', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Dave Brown' },
-  { Location: 'Seattle', Team: 'Engineering', RoleLabel: 'Senior Engineer', Status: Status.Backfill },
+  { Location: 'Seattle', Team: 'Engineering', SubTeam: 'yellow', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Dave Brown' },
+  { Location: 'Seattle', Team: 'Engineering', SubTeam: 'red', RoleLabel: 'Senior Engineer', Status: Status.Backfill },
 
   // Engineering Manager: 1 hired = 1/1
-  { Location: 'Seattle', Team: 'Engineering', RoleLabel: 'Engineering Manager', Status: Status.Hired, Name: 'Frank Miller' },
+  { Location: 'Seattle', Team: 'Engineering', SubTeam: 'blue', RoleLabel: 'Engineering Manager', Status: Status.Hired, Name: 'Frank Miller' },
 
   // Tech Lead: 0 hired, 1 incremental = 0/1
-  { Location: 'Seattle', Team: 'Engineering', RoleLabel: 'Tech Lead', Status: Status.Incremental },
+  { Location: 'Seattle', Team: 'Engineering', SubTeam: 'green', RoleLabel: 'Tech Lead', Status: Status.Incremental },
 ];
 
 const sampleDataSingleRole: OrgDataRow[] = [
   // Sales Manager: 2 hired, 1 incremental = 2/3
-  { Location: 'New York', Team: 'Sales', RoleLabel: 'Sales Manager', Status: Status.Hired, Name: 'John Doe' },
-  { Location: 'New York', Team: 'Sales', RoleLabel: 'Sales Manager', Status: Status.Hired, Name: 'Jane Doe' },
-  { Location: 'New York', Team: 'Sales', RoleLabel: 'Sales Manager', Status: Status.Incremental },
+  { Location: 'New York', Team: 'Sales', SubTeam: 'red', RoleLabel: 'Sales Manager', Status: Status.Hired, Name: 'John Doe' },
+  { Location: 'New York', Team: 'Sales', SubTeam: 'blue', RoleLabel: 'Sales Manager', Status: Status.Hired, Name: 'Jane Doe' },
+  { Location: 'New York', Team: 'Sales', SubTeam: 'green', RoleLabel: 'Sales Manager', Status: Status.Incremental },
 ];
 
 const sampleDataManyRoles: OrgDataRow[] = [
   // Product Manager: 3 hired, 2 incremental = 3/5
-  { Location: 'London', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Person 1' },
-  { Location: 'London', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Person 2' },
-  { Location: 'London', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Person 3' },
-  { Location: 'London', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Incremental },
-  { Location: 'London', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Incremental },
+  { Location: 'London', Team: 'Product', SubTeam: 'red', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Person 1' },
+  { Location: 'London', Team: 'Product', SubTeam: 'blue', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Person 2' },
+  { Location: 'London', Team: 'Product', SubTeam: 'green', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Person 3' },
+  { Location: 'London', Team: 'Product', SubTeam: 'yellow', RoleLabel: 'Product Manager', Status: Status.Incremental },
+  { Location: 'London', Team: 'Product', SubTeam: 'red', RoleLabel: 'Product Manager', Status: Status.Incremental },
 
   // Senior Product Manager: 2 hired, 1 backfill = 2/3
-  { Location: 'London', Team: 'Product', RoleLabel: 'Senior Product Manager', Status: Status.Hired, Name: 'Person 6' },
-  { Location: 'London', Team: 'Product', RoleLabel: 'Senior Product Manager', Status: Status.Hired, Name: 'Person 7' },
-  { Location: 'London', Team: 'Product', RoleLabel: 'Senior Product Manager', Status: Status.Backfill },
+  { Location: 'London', Team: 'Product', SubTeam: 'blue', RoleLabel: 'Senior Product Manager', Status: Status.Hired, Name: 'Person 6' },
+  { Location: 'London', Team: 'Product', SubTeam: 'green', RoleLabel: 'Senior Product Manager', Status: Status.Hired, Name: 'Person 7' },
+  { Location: 'London', Team: 'Product', SubTeam: 'yellow', RoleLabel: 'Senior Product Manager', Status: Status.Backfill },
 
   // Principal Product Manager: 1 hired, 1 backfill = 1/2
-  { Location: 'London', Team: 'Product', RoleLabel: 'Principal Product Manager', Status: Status.Hired, Name: 'Person 9' },
-  { Location: 'London', Team: 'Product', RoleLabel: 'Principal Product Manager', Status: Status.Backfill },
+  { Location: 'London', Team: 'Product', SubTeam: 'red', RoleLabel: 'Principal Product Manager', Status: Status.Hired, Name: 'Person 9' },
+  { Location: 'London', Team: 'Product', SubTeam: 'blue', RoleLabel: 'Principal Product Manager', Status: Status.Backfill },
 
   // Product Designer: 1/1
-  { Location: 'London', Team: 'Product', RoleLabel: 'Product Designer', Status: Status.Hired, Name: 'Person 11' },
+  { Location: 'London', Team: 'Product', SubTeam: 'green', RoleLabel: 'Product Designer', Status: Status.Hired, Name: 'Person 11' },
 
   // UX Researcher: 0/1 (incremental only)
-  { Location: 'London', Team: 'Product', RoleLabel: 'UX Researcher', Status: Status.Incremental },
+  { Location: 'London', Team: 'Product', SubTeam: 'yellow', RoleLabel: 'UX Researcher', Status: Status.Incremental },
 ];
 
 const sampleDataWithEmptyNames: OrgDataRow[] = [
-  { Location: 'Boston', Team: 'HR', RoleLabel: 'HR Manager', Status: Status.Proposed },
-  { Location: 'Boston', Team: 'HR', RoleLabel: 'HR Manager', Status: Status.Proposed },
-  { Location: 'Boston', Team: 'HR', RoleLabel: 'Recruiter', Status: Status.Proposed },
+  { Location: 'Boston', Team: 'HR', SubTeam: 'red', RoleLabel: 'HR Manager', Status: Status.Proposed },
+  { Location: 'Boston', Team: 'HR', SubTeam: 'blue', RoleLabel: 'HR Manager', Status: Status.Proposed },
+  { Location: 'Boston', Team: 'HR', SubTeam: 'green', RoleLabel: 'Recruiter', Status: Status.Proposed },
 ];
 
 /**

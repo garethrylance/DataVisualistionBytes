@@ -6,37 +6,37 @@ import { OrgDataRow, Status } from '../core/types';
 const createSampleData = () => {
   const sampleRows: OrgDataRow[] = [
     // San Francisco - Engineering
-    { Location: 'San Francisco', Team: 'Engineering', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Alice Johnson' },
-    { Location: 'San Francisco', Team: 'Engineering', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Bob Smith' },
-    { Location: 'San Francisco', Team: 'Engineering', RoleLabel: 'Engineer', Status: Status.Hired, Name: 'Carol White' },
-    { Location: 'San Francisco', Team: 'Engineering', RoleLabel: 'Engineer', Status: Status.Proposed },
-    { Location: 'San Francisco', Team: 'Engineering', RoleLabel: 'Tech Lead', Status: Status.Hired, Name: 'David Brown' },
+    { Location: 'San Francisco', Team: 'Engineering', SubTeam: 'red', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Alice Johnson' },
+    { Location: 'San Francisco', Team: 'Engineering', SubTeam: 'blue', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Bob Smith' },
+    { Location: 'San Francisco', Team: 'Engineering', SubTeam: 'green', RoleLabel: 'Engineer', Status: Status.Hired, Name: 'Carol White' },
+    { Location: 'San Francisco', Team: 'Engineering', SubTeam: 'yellow', RoleLabel: 'Engineer', Status: Status.Proposed },
+    { Location: 'San Francisco', Team: 'Engineering', SubTeam: 'red', RoleLabel: 'Tech Lead', Status: Status.Hired, Name: 'David Brown' },
 
     // San Francisco - Product
-    { Location: 'San Francisco', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Eve Davis' },
-    { Location: 'San Francisco', Team: 'Product', RoleLabel: 'Product Designer', Status: Status.Hired, Name: 'Frank Miller' },
-    { Location: 'San Francisco', Team: 'Product', RoleLabel: 'Product Designer', Status: Status.Incremental },
+    { Location: 'San Francisco', Team: 'Product', SubTeam: 'blue', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Eve Davis' },
+    { Location: 'San Francisco', Team: 'Product', SubTeam: 'green', RoleLabel: 'Product Designer', Status: Status.Hired, Name: 'Frank Miller' },
+    { Location: 'San Francisco', Team: 'Product', SubTeam: 'red', RoleLabel: 'Product Designer', Status: Status.Incremental },
 
     // New York - Engineering
-    { Location: 'New York', Team: 'Engineering', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Grace Lee' },
-    { Location: 'New York', Team: 'Engineering', RoleLabel: 'Engineer', Status: Status.Backfill },
-    { Location: 'New York', Team: 'Engineering', RoleLabel: 'Engineer', Status: Status.Proposed },
+    { Location: 'New York', Team: 'Engineering', SubTeam: 'red', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Grace Lee' },
+    { Location: 'New York', Team: 'Engineering', SubTeam: 'blue', RoleLabel: 'Engineer', Status: Status.Backfill },
+    { Location: 'New York', Team: 'Engineering', SubTeam: 'green', RoleLabel: 'Engineer', Status: Status.Proposed },
 
     // New York - Product
-    { Location: 'New York', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Henry Wilson' },
-    { Location: 'New York', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Incremental },
+    { Location: 'New York', Team: 'Product', SubTeam: 'yellow', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Henry Wilson' },
+    { Location: 'New York', Team: 'Product', SubTeam: 'red', RoleLabel: 'Product Manager', Status: Status.Incremental },
 
     // New York - Sales
-    { Location: 'New York', Team: 'Sales', RoleLabel: 'Account Executive', Status: Status.Hired, Name: 'Ivy Chen' },
-    { Location: 'New York', Team: 'Sales', RoleLabel: 'Account Executive', Status: Status.Hired, Name: 'Jack Taylor' },
-    { Location: 'New York', Team: 'Sales', RoleLabel: 'Sales Engineer', Status: Status.Proposed },
+    { Location: 'New York', Team: 'Sales', SubTeam: 'blue', RoleLabel: 'Account Executive', Status: Status.Hired, Name: 'Ivy Chen' },
+    { Location: 'New York', Team: 'Sales', SubTeam: 'green', RoleLabel: 'Account Executive', Status: Status.Hired, Name: 'Jack Taylor' },
+    { Location: 'New York', Team: 'Sales', SubTeam: 'yellow', RoleLabel: 'Sales Engineer', Status: Status.Proposed },
 
     // London - Engineering
-    { Location: 'London', Team: 'Engineering', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Kate Anderson' },
-    { Location: 'London', Team: 'Engineering', RoleLabel: 'Engineer', Status: Status.Hired, Name: 'Liam Thompson' },
+    { Location: 'London', Team: 'Engineering', SubTeam: 'red', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Kate Anderson' },
+    { Location: 'London', Team: 'Engineering', SubTeam: 'blue', RoleLabel: 'Engineer', Status: Status.Hired, Name: 'Liam Thompson' },
 
     // London - Sales
-    { Location: 'London', Team: 'Sales', RoleLabel: 'Account Executive', Status: Status.Hired, Name: 'Maria Garcia' },
+    { Location: 'London', Team: 'Sales', SubTeam: 'green', RoleLabel: 'Account Executive', Status: Status.Hired, Name: 'Maria Garcia' },
   ];
 
   // Create grid data structure
@@ -109,18 +109,18 @@ export const SmallGrid: Story = {
 
     // San Francisco - Engineering
     const sfEngineering = [
-      { Location: 'San Francisco', Team: 'Engineering', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Alice Johnson' },
-      { Location: 'San Francisco', Team: 'Engineering', RoleLabel: 'Engineer', Status: Status.Hired, Name: 'Bob Smith' },
+      { Location: 'San Francisco', Team: 'Engineering', SubTeam: 'red', RoleLabel: 'Senior Engineer', Status: Status.Hired, Name: 'Alice Johnson' },
+      { Location: 'San Francisco', Team: 'Engineering', SubTeam: 'blue', RoleLabel: 'Engineer', Status: Status.Hired, Name: 'Bob Smith' },
     ];
 
     // San Francisco - Product
     const sfProduct = [
-      { Location: 'San Francisco', Team: 'Product', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Carol White' },
+      { Location: 'San Francisco', Team: 'Product', SubTeam: 'green', RoleLabel: 'Product Manager', Status: Status.Hired, Name: 'Carol White' },
     ];
 
     // New York - Engineering
     const nyEngineering = [
-      { Location: 'New York', Team: 'Engineering', RoleLabel: 'Engineer', Status: Status.Proposed },
+      { Location: 'New York', Team: 'Engineering', SubTeam: 'yellow', RoleLabel: 'Engineer', Status: Status.Proposed },
     ];
 
     const sfMap = new Map<string, OrgDataRow[]>();
@@ -157,6 +157,7 @@ export const LargeGrid: Story = {
           roles.push({
             Location: location,
             Team: team,
+            SubTeam: ['red', 'blue', 'green', 'yellow'][i % 4],
             RoleLabel: `Role ${i + 1}`,
             Status: Status.Hired,
             Name: `Person ${i + 1}`,
