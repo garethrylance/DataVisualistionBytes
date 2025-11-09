@@ -8,6 +8,7 @@ Your name is Javis
 - [Technology Stack](#technology-stack)
 - [Styling Guidelines](#styling-guidelines)
 - [Component Architecture](#component-architecture)
+- [Storybook Guidelines](#storybook-guidelines)
 - [Data Management](#data-management)
 - [Documentation Standards](#documentation-standards)
 - [Git Commit Guidelines](#git-commit-guidelines)
@@ -34,6 +35,7 @@ When working on this project, you must:
 - **Ant Design**: Professional UI component library with theming support
 - **D3.js**: Data-driven visualization library
 - **styled-components**: CSS-in-JS styling solution
+- **Storybook**: Component development and documentation tool
 
 ### Development Scripts
 - `npm run dev` - Start development server on default port (5173)
@@ -41,6 +43,8 @@ When working on this project, you must:
 - `npm run build` - Build production bundle
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint checks
+- `npm run storybook` - Start Storybook development server on port 6006
+- `npm run build-storybook` - Build Storybook for production
 
 ### Component Architecture
 - **App**: Main application component with routing configuration
@@ -159,6 +163,83 @@ App.tsx (routing and layout)
 - Navigation uses React Router v6
 - Sidebar menu items automatically highlight active routes
 
+## Storybook Guidelines
+
+### Creating Component Stories
+
+When creating stories for components, follow these best practices:
+
+**Import Pattern:**
+```tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import MyComponent from './MyComponent';
+```
+
+**Story File Structure:**
+- Place story files next to their components (e.g., `Header.tsx` → `Header.stories.tsx`)
+- Use the `.stories.tsx` extension
+- Export a default meta object and individual story objects
+
+**Theme Support:**
+- Stories automatically support light/dark mode via the theme toolbar
+- The preview configuration wraps all stories with ConfigProvider
+- Use the theme toolbar in Storybook to test both modes
+
+**Decorators:**
+- Use decorators when components need special context (e.g., Router, custom providers)
+- The global ConfigProvider decorator is already configured
+
+**Example Story:**
+```tsx
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { BrowserRouter } from 'react-router-dom';
+import MyComponent from './MyComponent';
+
+const meta = {
+  title: 'Components/MyComponent',
+  component: MyComponent,
+  parameters: {
+    layout: 'padded',
+  },
+  decorators: [
+    (Story) => (
+      <BrowserRouter>
+        <Story />
+      </BrowserRouter>
+    ),
+  ],
+  tags: ['autodocs'],
+} satisfies Meta<typeof MyComponent>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    title: 'Example',
+  },
+};
+
+export const WithDescription: Story = {
+  args: {
+    title: 'Another Example',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'This story demonstrates a specific use case.',
+      },
+    },
+  },
+};
+```
+
+### Running Storybook
+
+- Start Storybook: `npm run storybook`
+- Build Storybook: `npm run build-storybook`
+- Storybook runs on port 6006 by default
+
 ## Data Management
 
 The application uses modern React patterns for data management:
@@ -242,6 +323,7 @@ docs: Update AGENTS.md with data management section
 - [D3.js Documentation](https://d3js.org/)
 - [TypeScript Documentation](https://www.typescriptlang.org/)
 - [styled-components Documentation](https://styled-components.com/)
+- [Storybook Documentation](https://storybook.js.org/)
 
 ### Project-Specific Documentation
 - [Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)

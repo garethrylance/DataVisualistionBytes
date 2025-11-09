@@ -47,6 +47,8 @@ npm run dev
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build locally
 - `npm run lint` - Run ESLint
+- `npm run storybook` - Start Storybook development server
+- `npm run build-storybook` - Build Storybook for production
 
 ## Project Structure
 
@@ -159,6 +161,30 @@ The application uses React Router v6 for navigation:
   3. Add a `<Route>` element
   4. Add a menu item in `Sidebar.tsx`
 
+## Storybook
+
+This project includes Storybook for component development and documentation:
+
+**Running Storybook:**
+```bash
+npm run storybook
+```
+
+This will start the Storybook development server at `http://localhost:6006`.
+
+**Features:**
+- **Component Isolation**: Develop and test components in isolation
+- **Theme Support**: Full light/dark mode support via theme toolbar
+- **Interactive Controls**: Test component props in real-time
+- **Auto-Generated Docs**: Component documentation from TypeScript types
+- **Accessibility Testing**: Built-in a11y addon for accessibility checks
+- **Vitest Integration**: Run component tests directly in Storybook
+
+**Available Stories:**
+- Layout/Header - Header component with theme toggle
+- Layout/Sidebar - Navigation sidebar
+- Components/LocationTeamSummary - Team summary component with various states
+
 ## Documentation
 
 - [Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md) - Detailed implementation notes and progress
@@ -173,6 +199,7 @@ The application uses React Router v6 for navigation:
 - [Ant Design Theming](https://ant.design/docs/react/customize-theme)
 - [TypeScript Documentation](https://www.typescriptlang.org/)
 - [styled-components Documentation](https://styled-components.com/)
+- [Storybook Documentation](https://storybook.js.org/)
 
 ## License
 
