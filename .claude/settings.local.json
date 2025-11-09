@@ -11,7 +11,9 @@
       "Bash(git mv:*)",
       "Bash(npm run build:*)",
       "Bash(npm run dev:*)",
-      "Bash(npm run lint:*)"
+      "Bash(npm run lint:*)",
+      "Bash(npx storybook@latest init:*)",
+      "Bash(npm run build-storybook:*)"
     ],
     "deny": [],
     "ask": []

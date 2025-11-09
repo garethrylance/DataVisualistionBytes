@@ -27,34 +27,46 @@ interface RoleCellBreakdownProps {
 
 interface RoleCount {
   roleLabel: string;
-  count: number;
+  hired: number;
+  total: number; // hired + incremental + backfill
 }
 
 const RoleCellBreakdown = ({ data }: RoleCellBreakdownProps) => {
   const roleCounts = useMemo(() => {
-    const countMap = new Map<string, number>();
+    const roleMap = new Map<string, { hired: number; total: number }>();
 
     data.forEach(row => {
-      if (row.Name) {
-        const current = countMap.get(row.RoleLabel) || 0;
-        countMap.set(row.RoleLabel, current + 1);
+      const current = roleMap.get(row.RoleLabel) || { hired: 0, total: 0 };
+
+      // Count towards total if status is hired, incremental, or backfill
+      if (row.Status === 'hired' || row.Status === 'incremental' || row.Status === 'backfill') {
+        current.total += 1;
+
+        // Count towards hired if status is hired and has a name
+        if (row.Status === 'hired' && row.Name) {
+          current.hired += 1;
+        }
       }
+
+      roleMap.set(row.RoleLabel, current);
     });
 
-    const counts: RoleCount[] = Array.from(countMap.entries()).map(([roleLabel, count]) => ({
+    const counts: RoleCount[] = Array.from(roleMap.entries()).map(([roleLabel, counts]) => ({
       roleLabel,
-      count,
+      hired: counts.hired,
+      total: counts.total,
     }));
 
-    // Sort by count descending, then by role label alphabetically
+    // Sort by total descending, then by role label alphabetically
     counts.sort((a, b) => {
-      if (b.count !== a.count) {
-        return b.count - a.count;
+      if (b.total !== a.total) {
+        return b.total - a.total;
       }
       return a.roleLabel.localeCompare(b.roleLabel);
     });
 
-    return counts;
+    // Filter out roles with no total count
+    return counts.filter(c => c.total > 0);
   }, [data]);
 
   if (roleCounts.length === 0) {
@@ -63,10 +75,10 @@ const RoleCellBreakdown = ({ data }: RoleCellBreakdownProps) => {
 
   return (
     <RoleContainer direction="vertical" size={4} style={{ width: '100%' }}>
-      {roleCounts.map(({ roleLabel, count }) => (
+      {roleCounts.map(({ roleLabel, hired, total }) => (
         <RoleItem key={roleLabel}>
           <Text style={{ fontSize: 11, marginRight: 8 }} ellipsis>{roleLabel}</Text>
-          <Text strong style={{ fontSize: 13 }}>{count}</Text>
+          <Text strong style={{ fontSize: 13 }}>{hired}/{total}</Text>
         </RoleItem>
       ))}
     </RoleContainer>
