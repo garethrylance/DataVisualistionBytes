@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import styled from 'styled-components';
 import { Card, Row, Col, Typography, theme } from 'antd';
 import { useOrganizationData } from '../contexts/OrganizationDataContext';
-import { Status } from '../core/types';
 
 const { Title, Text } = Typography;
 
@@ -20,79 +19,40 @@ const HeaderCell = styled.div`
   padding: 16px;
   text-align: center;
   font-weight: 600;
-  border-right: 1px solid ${() => {
-    const { token } = theme.useToken();
-    return token.colorBorder;
-  }};
-  border-bottom: 2px solid ${() => {
+  border: 2px solid ${() => {
     const { token } = theme.useToken();
     return token.colorBorder;
   }};
   background-color: ${() => {
     const { token } = theme.useToken();
-    return token.colorBgContainer;
+    return token.colorPrimaryBg;
   }};
-
-  &:last-child {
-    border-right: none;
-  }
 `;
 
 const LocationCell = styled.div`
   padding: 16px;
   font-weight: 600;
-  border-right: 1px solid ${() => {
-    const { token } = theme.useToken();
-    return token.colorBorder;
-  }};
-  border-bottom: 1px solid ${() => {
+  border: 2px solid ${() => {
     const { token } = theme.useToken();
     return token.colorBorder;
   }};
   background-color: ${() => {
     const { token } = theme.useToken();
-    return token.colorBgContainer;
+    return token.colorInfoBg;
   }};
 `;
 
-const DataCell = styled.div`
+const DataCell = styled.div<{ $hasData: boolean }>`
   padding: 12px;
-  border-right: 1px solid ${() => {
-    const { token } = theme.useToken();
-    return token.colorBorder;
-  }};
-  border-bottom: 1px solid ${() => {
+  border: 2px solid ${() => {
     const { token } = theme.useToken();
     return token.colorBorder;
   }};
   min-height: 80px;
-
-  &:last-child {
-    border-right: none;
-  }
-`;
-
-const StatusBadge = styled.div<{ $status: Status }>`
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  margin: 2px;
-  background-color: ${props => {
-    switch (props.$status) {
-      case Status.Hired:
-        return '#faad14';
-      case Status.Incremental:
-        return '#95de64';
-      case Status.Backfill:
-        return '#d3adf7';
-      case Status.Proposed:
-        return '#69b1ff';
-      default:
-        return '#d9d9d9';
-    }
+  background-color: ${(props) => {
+    const { token } = theme.useToken();
+    return props.$hasData ? token.colorBgElevated : token.colorBgLayout;
   }};
-  color: #000;
 `;
 
 const OrgDataGrid = () => {
@@ -166,37 +126,12 @@ const OrgDataGrid = () => {
             {teams.map(team => {
               const cellData = gridData.get(location)?.get(team) || [];
               const peopleCount = cellData.filter(row => row.Name).length;
-              const roleCount = new Set(cellData.map(row => row.RoleLabel)).size;
 
               return (
                 <Col key={`${location}-${team}`} span={teamColSpan}>
-                  <DataCell>
+                  <DataCell $hasData={cellData.length > 0}>
                     {cellData.length > 0 ? (
-                      <>
-                        <div style={{ marginBottom: 8 }}>
-                          <Text strong>{peopleCount}</Text>
-                          <Text type="secondary" style={{ fontSize: 12, marginLeft: 4 }}>
-                            {peopleCount === 1 ? 'person' : 'people'}
-                          </Text>
-                        </div>
-                        <div style={{ marginBottom: 8 }}>
-                          <Text type="secondary" style={{ fontSize: 12 }}>
-                            {roleCount} {roleCount === 1 ? 'role' : 'roles'}
-                          </Text>
-                        </div>
-                        <div>
-                          {Object.entries(
-                            cellData.reduce((acc, row) => {
-                              acc[row.Status] = (acc[row.Status] || 0) + 1;
-                              return acc;
-                            }, {} as Record<Status, number>)
-                          ).map(([status, count]) => (
-                            <StatusBadge key={status} $status={status as Status}>
-                              {status}: {count}
-                            </StatusBadge>
-                          ))}
-                        </div>
-                      </>
+                      <Text strong style={{ fontSize: 18 }}>{peopleCount}</Text>
                     ) : (
                       <Text type="secondary" style={{ fontSize: 12 }}>-</Text>
                     )}
