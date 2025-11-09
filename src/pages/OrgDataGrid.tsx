@@ -1,7 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import styled from 'styled-components';
-import { Card, Typography, theme } from 'antd';
+import { Card, Typography, theme, Modal } from 'antd';
 import { useOrganizationData } from '../contexts/OrganizationDataContext';
+import LocationTeamSummary from '../components/LocationTeamSummary';
+import { OrgDataRow } from '../core/types';
 
 const { Title, Text } = Typography;
 
@@ -63,10 +65,26 @@ const DataCell = styled.div<{ $hasData: boolean }>`
     const { token } = theme.useToken();
     return props.$hasData ? token.colorBgElevated : token.colorBgLayout;
   }};
+  cursor: ${props => props.$hasData ? 'pointer' : 'default'};
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: ${(props) => {
+      const { token } = theme.useToken();
+      return props.$hasData ? token.colorPrimaryBg : token.colorBgLayout;
+    }};
+    transform: ${props => props.$hasData ? 'scale(1.02)' : 'none'};
+  }
 `;
 
 const OrgDataGrid = () => {
   const { data } = useOrganizationData();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedCell, setSelectedCell] = useState<{
+    location: string;
+    team: string;
+    data: OrgDataRow[];
+  } | null>(null);
 
   // Extract unique locations and teams, and organize data
   const { locations, teams, gridData } = useMemo(() => {
@@ -98,6 +116,18 @@ const OrgDataGrid = () => {
     return { locations, teams, gridData: gridMap };
   }, [data]);
 
+  const handleCellClick = (location: string, team: string, cellData: OrgDataRow[]) => {
+    if (cellData.length > 0) {
+      setSelectedCell({ location, team, data: cellData });
+      setModalOpen(true);
+    }
+  };
+
+  const handleModalClose = () => {
+    setModalOpen(false);
+    setSelectedCell(null);
+  };
+
   return (
     <Container>
       <Title level={2}>Organization Grid - Locations × Teams</Title>
@@ -127,7 +157,11 @@ const OrgDataGrid = () => {
               const peopleCount = cellData.filter(row => row.Name).length;
 
               return (
-                <DataCell key={`${location}-${team}`} $hasData={cellData.length > 0}>
+                <DataCell
+                  key={`${location}-${team}`}
+                  $hasData={cellData.length > 0}
+                  onClick={() => handleCellClick(location, team, cellData)}
+                >
                   {cellData.length > 0 ? (
                     <Text strong style={{ fontSize: 18 }}>{peopleCount}</Text>
                   ) : (
@@ -139,6 +173,23 @@ const OrgDataGrid = () => {
           ])}
         </GridContainer>
       </GridCard>
+
+      {/* Summary Modal */}
+      <Modal
+        title={null}
+        open={modalOpen}
+        onCancel={handleModalClose}
+        footer={null}
+        width={600}
+      >
+        {selectedCell && (
+          <LocationTeamSummary
+            location={selectedCell.location}
+            team={selectedCell.team}
+            data={selectedCell.data}
+          />
+        )}
+      </Modal>
     </Container>
   );
 };
