@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import styled from 'styled-components';
-import { Card, Typography, theme, Modal } from 'antd';
+import { Card, Typography, theme, Button, Space } from 'antd';
+import { CloseOutlined } from '@ant-design/icons';
 import { useOrganizationData } from '../contexts/OrganizationDataContext';
 import LocationTeamSummary from '../components/LocationTeamSummary';
 import { OrgDataRow } from '../core/types';
@@ -77,9 +78,18 @@ const DataCell = styled.div<{ $hasData: boolean }>`
   }
 `;
 
+const SummaryCard = styled(Card)`
+  margin-top: 24px;
+  .ant-card-head {
+    background-color: ${() => {
+      const { token } = theme.useToken();
+      return token.colorPrimaryBg;
+    }};
+  }
+`;
+
 const OrgDataGrid = () => {
   const { data } = useOrganizationData();
-  const [modalOpen, setModalOpen] = useState(false);
   const [selectedCell, setSelectedCell] = useState<{
     location: string;
     team: string;
@@ -119,12 +129,10 @@ const OrgDataGrid = () => {
   const handleCellClick = (location: string, team: string, cellData: OrgDataRow[]) => {
     if (cellData.length > 0) {
       setSelectedCell({ location, team, data: cellData });
-      setModalOpen(true);
     }
   };
 
-  const handleModalClose = () => {
-    setModalOpen(false);
+  const handleCloseSummary = () => {
     setSelectedCell(null);
   };
 
@@ -174,22 +182,28 @@ const OrgDataGrid = () => {
         </GridContainer>
       </GridCard>
 
-      {/* Summary Modal */}
-      <Modal
-        title={null}
-        open={modalOpen}
-        onCancel={handleModalClose}
-        footer={null}
-        width={600}
-      >
-        {selectedCell && (
+      {/* Inline Summary */}
+      {selectedCell && (
+        <SummaryCard
+          title={
+            <Space style={{ width: '100%', justifyContent: 'space-between' }}>
+              <Text strong>Team Details</Text>
+              <Button
+                type="text"
+                icon={<CloseOutlined />}
+                onClick={handleCloseSummary}
+                size="small"
+              />
+            </Space>
+          }
+        >
           <LocationTeamSummary
             location={selectedCell.location}
             team={selectedCell.team}
             data={selectedCell.data}
           />
-        )}
-      </Modal>
+        </SummaryCard>
+      )}
     </Container>
   );
 };
