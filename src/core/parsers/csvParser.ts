@@ -14,8 +14,8 @@ export interface ParseResult {
  * Parses a CSV string into an array of OrgDataRow objects with Zod validation
  *
  * Expected CSV format:
- * Location,Team,RoleLabel,Status
- * Oxford,Pantheon,1 SEM,hired
+ * Location,Team,SubTeam,RoleLabel,Status
+ * Oxford,Pantheon,Alpha,1 SEM,hired
  * ...
  *
  * @param csvText - The CSV text to parse
@@ -34,7 +34,7 @@ export function parseOrgDataCSV(csvText: string): ParseResult {
 
     // Parse header
     const headers = lines[0].split(',').map(h => h.trim());
-    const requiredHeaders = ['Location', 'Team', 'RoleLabel', 'Status'];
+    const requiredHeaders = ['Location', 'Team', 'SubTeam', 'RoleLabel', 'Status'];
     const optionalHeaders = ['Name'];
 
     // Validate required headers
@@ -116,13 +116,13 @@ export function serializeOrgDataToCSV(data: OrgDataRow[]): string {
   const hasNames = data.some(row => row.Name !== undefined && row.Name !== '');
 
   const headers = hasNames
-    ? ['Location', 'Team', 'RoleLabel', 'Status', 'Name']
-    : ['Location', 'Team', 'RoleLabel', 'Status'];
+    ? ['Location', 'Team', 'SubTeam', 'RoleLabel', 'Status', 'Name']
+    : ['Location', 'Team', 'SubTeam', 'RoleLabel', 'Status'];
 
   const headerRow = headers.join(',');
 
   const dataRows = data.map(row => {
-    const baseFields = `${row.Location},${row.Team},${row.RoleLabel},${row.Status}`;
+    const baseFields = `${row.Location},${row.Team},${row.SubTeam},${row.RoleLabel},${row.Status}`;
     if (hasNames) {
       return `${baseFields},${row.Name || ''}`;
     }

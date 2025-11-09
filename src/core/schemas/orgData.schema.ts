@@ -7,6 +7,7 @@ import { Status } from '../types';
 export const orgDataRowSchema = z.object({
   Location: z.string().min(1, 'Location is required'),
   Team: z.string(), // Can be empty for special roles
+  SubTeam: z.string(), // Can be empty for roles without sub-teams
   RoleLabel: z.string().min(1, 'RoleLabel is required'),
   Status: z.enum(Status),
   Name: z.string().optional()
