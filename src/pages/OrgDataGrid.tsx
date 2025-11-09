@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import styled from 'styled-components';
-import { Card, Row, Col, Typography, theme } from 'antd';
+import { Card, Typography, theme } from 'antd';
 import { useOrganizationData } from '../contexts/OrganizationDataContext';
 
 const { Title, Text } = Typography;
@@ -12,7 +12,14 @@ const Container = styled.div`
 const GridCard = styled(Card)`
   .ant-card-body {
     padding: 0;
+    overflow-x: auto;
   }
+`;
+
+const GridContainer = styled.div<{ $columns: number }>`
+  display: grid;
+  grid-template-columns: 200px repeat(${props => props.$columns}, 1fr);
+  min-width: fit-content;
 `;
 
 const HeaderCell = styled.div`
@@ -49,6 +56,9 @@ const DataCell = styled.div<{ $hasData: boolean }>`
     return token.colorBorder;
   }};
   min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: ${(props) => {
     const { token } = theme.useToken();
     return props.$hasData ? token.colorBgElevated : token.colorBgLayout;
@@ -88,9 +98,6 @@ const OrgDataGrid = () => {
     return { locations, teams, gridData: gridMap };
   }, [data]);
 
-  // Calculate column span for each team
-  const teamColSpan = 24 / (teams.length + 1); // +1 for location column
-
   return (
     <Container>
       <Title level={2}>Organization Grid - Locations × Teams</Title>
@@ -99,48 +106,38 @@ const OrgDataGrid = () => {
       </Text>
 
       <GridCard>
-        {/* Header Row */}
-        <Row gutter={0}>
-          <Col span={teamColSpan}>
-            <HeaderCell>
-              <Text strong>Location</Text>
-            </HeaderCell>
-          </Col>
+        <GridContainer $columns={teams.length}>
+          {/* Header Row */}
+          <HeaderCell>
+            <Text strong>Location</Text>
+          </HeaderCell>
           {teams.map(team => (
-            <Col key={team} span={teamColSpan}>
-              <HeaderCell>
-                <Text strong>{team}</Text>
-              </HeaderCell>
-            </Col>
+            <HeaderCell key={team}>
+              <Text strong>{team}</Text>
+            </HeaderCell>
           ))}
-        </Row>
 
-        {/* Data Rows */}
-        {locations.map(location => (
-          <Row key={location} gutter={0}>
-            <Col span={teamColSpan}>
-              <LocationCell>
-                <Text strong>{location}</Text>
-              </LocationCell>
-            </Col>
-            {teams.map(team => {
+          {/* Data Rows */}
+          {locations.flatMap(location => [
+            <LocationCell key={`${location}-label`}>
+              <Text strong>{location}</Text>
+            </LocationCell>,
+            ...teams.map(team => {
               const cellData = gridData.get(location)?.get(team) || [];
               const peopleCount = cellData.filter(row => row.Name).length;
 
               return (
-                <Col key={`${location}-${team}`} span={teamColSpan}>
-                  <DataCell $hasData={cellData.length > 0}>
-                    {cellData.length > 0 ? (
-                      <Text strong style={{ fontSize: 18 }}>{peopleCount}</Text>
-                    ) : (
-                      <Text type="secondary" style={{ fontSize: 12 }}>-</Text>
-                    )}
-                  </DataCell>
-                </Col>
+                <DataCell key={`${location}-${team}`} $hasData={cellData.length > 0}>
+                  {cellData.length > 0 ? (
+                    <Text strong style={{ fontSize: 18 }}>{peopleCount}</Text>
+                  ) : (
+                    <Text type="secondary" style={{ fontSize: 12 }}>-</Text>
+                  )}
+                </DataCell>
               );
-            })}
-          </Row>
-        ))}
+            })
+          ])}
+        </GridContainer>
       </GridCard>
     </Container>
   );
