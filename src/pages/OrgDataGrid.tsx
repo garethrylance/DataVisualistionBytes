@@ -4,79 +4,13 @@ import { Card, Typography, theme, Button, Space } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import { useOrganizationData } from '../contexts/OrganizationDataContext';
 import LocationTeamSummary from '../components/LocationTeamSummary';
-import RoleCellBreakdown from '../components/RoleCellBreakdown';
+import OrgSummaryGrid from '../components/OrgSummaryGrid';
 import { OrgDataRow } from '../core/types';
 
 const { Title, Text } = Typography;
 
 const Container = styled.div`
   padding: 24px;
-`;
-
-const GridCard = styled(Card)`
-  .ant-card-body {
-    padding: 0;
-    overflow-x: auto;
-  }
-`;
-
-const GridContainer = styled.div<{ $columns: number }>`
-  display: grid;
-  grid-template-columns: 200px repeat(${props => props.$columns}, 1fr);
-  min-width: fit-content;
-`;
-
-const HeaderCell = styled.div`
-  padding: 16px;
-  text-align: center;
-  font-weight: 600;
-  border: 2px solid ${() => {
-    const { token } = theme.useToken();
-    return token.colorBorder;
-  }};
-  background-color: ${() => {
-    const { token } = theme.useToken();
-    return token.colorPrimaryBg;
-  }};
-`;
-
-const LocationCell = styled.div`
-  padding: 16px;
-  font-weight: 600;
-  border: 2px solid ${() => {
-    const { token } = theme.useToken();
-    return token.colorBorder;
-  }};
-  background-color: ${() => {
-    const { token } = theme.useToken();
-    return token.colorInfoBg;
-  }};
-`;
-
-const DataCell = styled.div<{ $hasData: boolean }>`
-  padding: 8px;
-  border: 2px solid ${() => {
-    const { token } = theme.useToken();
-    return token.colorBorder;
-  }};
-  min-height: 80px;
-  display: flex;
-  align-items: ${props => props.$hasData ? 'flex-start' : 'center'};
-  justify-content: center;
-  background-color: ${(props) => {
-    const { token } = theme.useToken();
-    return props.$hasData ? token.colorBgElevated : token.colorBgLayout;
-  }};
-  cursor: ${props => props.$hasData ? 'pointer' : 'default'};
-  transition: all 0.2s ease;
-
-  &:hover {
-    background-color: ${(props) => {
-      const { token } = theme.useToken();
-      return props.$hasData ? token.colorPrimaryBg : token.colorBgLayout;
-    }};
-    transform: ${props => props.$hasData ? 'scale(1.02)' : 'none'};
-  }
 `;
 
 const SummaryCard = styled(Card)`
@@ -144,39 +78,12 @@ const OrgDataGrid = () => {
         Rows represent locations, columns represent teams
       </Text>
 
-      <GridCard>
-        <GridContainer $columns={teams.length}>
-          {/* Header Row */}
-          <HeaderCell>
-            <Text strong>Location</Text>
-          </HeaderCell>
-          {teams.map(team => (
-            <HeaderCell key={team}>
-              <Text strong>{team}</Text>
-            </HeaderCell>
-          ))}
-
-          {/* Data Rows */}
-          {locations.flatMap(location => [
-            <LocationCell key={`${location}-label`}>
-              <Text strong>{location}</Text>
-            </LocationCell>,
-            ...teams.map(team => {
-              const cellData = gridData.get(location)?.get(team) || [];
-
-              return (
-                <DataCell
-                  key={`${location}-${team}`}
-                  $hasData={cellData.length > 0}
-                  onClick={() => handleCellClick(location, team, cellData)}
-                >
-                  <RoleCellBreakdown data={cellData} />
-                </DataCell>
-              );
-            })
-          ])}
-        </GridContainer>
-      </GridCard>
+      <OrgSummaryGrid
+        locations={locations}
+        teams={teams}
+        gridData={gridData}
+        onCellClick={handleCellClick}
+      />
 
       {/* Inline Summary */}
       {selectedCell && (
