@@ -7,6 +7,7 @@ import Sidebar from './components/Layout/Sidebar';
 import { OrganizationDataProvider } from './contexts/OrganizationDataContext';
 import OrgData from './pages/OrgData';
 import OrganizationChart from './pages/OrganizationChart';
+import OrgDataGrid from './pages/OrgDataGrid';
 
 const { Content, Sider } = Layout;
 
@@ -35,6 +36,7 @@ function App() {
             <StyledContent>
               <Routes>
                 <Route path="/org-data" element={<OrgData />} />
+                <Route path="/org-data-css" element={<OrgDataGrid />} />
                 <Route path="/org-chart" element={<OrganizationChart />} />
                 <Route path="*" element={<Navigate to="/org-chart" replace />} />
               </Routes>

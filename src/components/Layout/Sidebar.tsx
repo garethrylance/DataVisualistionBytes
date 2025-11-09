@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import {
   TableOutlined,
   ApartmentOutlined,
+  AppstoreOutlined,
 } from '@ant-design/icons';
 
 const StyledMenu = styled(Menu)`
@@ -25,6 +26,11 @@ const Sidebar = () => {
       key: '/org-data',
       icon: <TableOutlined />,
       label: 'Org Data',
+    },
+    {
+      key: '/org-data-css',
+      icon: <AppstoreOutlined />,
+      label: 'Org Data Grid',
     },
 
   ];
