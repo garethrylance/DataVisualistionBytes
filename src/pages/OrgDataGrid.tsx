@@ -4,6 +4,7 @@ import { Card, Typography, theme, Button, Space } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import { useOrganizationData } from '../contexts/OrganizationDataContext';
 import LocationTeamSummary from '../components/LocationTeamSummary';
+import RoleCellBreakdown from '../components/RoleCellBreakdown';
 import { OrgDataRow } from '../core/types';
 
 const { Title, Text } = Typography;
@@ -53,14 +54,14 @@ const LocationCell = styled.div`
 `;
 
 const DataCell = styled.div<{ $hasData: boolean }>`
-  padding: 12px;
+  padding: 8px;
   border: 2px solid ${() => {
     const { token } = theme.useToken();
     return token.colorBorder;
   }};
   min-height: 80px;
   display: flex;
-  align-items: center;
+  align-items: ${props => props.$hasData ? 'flex-start' : 'center'};
   justify-content: center;
   background-color: ${(props) => {
     const { token } = theme.useToken();
@@ -162,7 +163,6 @@ const OrgDataGrid = () => {
             </LocationCell>,
             ...teams.map(team => {
               const cellData = gridData.get(location)?.get(team) || [];
-              const peopleCount = cellData.filter(row => row.Name).length;
 
               return (
                 <DataCell
@@ -170,11 +170,7 @@ const OrgDataGrid = () => {
                   $hasData={cellData.length > 0}
                   onClick={() => handleCellClick(location, team, cellData)}
                 >
-                  {cellData.length > 0 ? (
-                    <Text strong style={{ fontSize: 18 }}>{peopleCount}</Text>
-                  ) : (
-                    <Text type="secondary" style={{ fontSize: 12 }}>-</Text>
-                  )}
+                  <RoleCellBreakdown data={cellData} />
                 </DataCell>
               );
             })
