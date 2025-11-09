@@ -18,6 +18,7 @@ export enum Status {
 export interface OrgDataRow {
   Location: string;
   Team: string;
+  SubTeam?: string;
   RoleLabel: string;
   Status: Status;
   Name?: string;

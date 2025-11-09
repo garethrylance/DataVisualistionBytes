@@ -1,48 +1,48 @@
-Location,Team,RoleLabel,Status,Name
-Oxford,,HoPE,hired,Sarah Mitchell
-Oxford,,PSE,hired,David Thompson
-Oxford,Pantheon,SEM,hired,James Anderson
-Oxford,Pantheon,SE,hired,Emma Wilson
-Oxford,Pantheon,SE,hired,Michael Brown
-Oxford,Pantheon,JSE,hired,Olivia Davis
-Oxford,EOS Application,SEM,hired,Robert Taylor
-Oxford,EOS Application,SE,hired,Sophia Martinez
-Oxford,EOS Application,SE,hired,William Garcia
-Oxford,EOS Application,SE,hired,Isabella Rodriguez
-Oxford,EOS Application,JSE,hired,Daniel Lee
-Oxford,Flex Explorer,SSE,hired,Mia Walker
-Oxford,Flex Explorer,SE,hired,Joseph Hall
-Oxford,Flex Explorer,SE,hired,Charlotte Allen
-Oxford,Flex Explorer,SE,hired,Thomas Young
-Oxford,Chronos,SSE,hired,Amelia King
-Oxford,Chronos,SE,hired,Christopher Wright
-Oxford,Chronos,SE,hired,Henry Lopez
-Oxford,Chronos,SE,hired,Evelyn Hill
-Oxford,Chronos,SE,hired,Alexander Scott
-Oxford,Chronos,JSE,hired,Abigail Green
-Oxford,Chronos,JSE,hired,Benjamin Adams
-Oxford,Chronos,JSE,hired,Emily Baker
-Oxford,Chronos,JSE,hired,Matthew Nelson
-Oxford,Chronos,JSE,incremental,Ella Carter
-Oxford,Chronos,JSE,incremental,Lucas Mitchell
-Oxford,Origin,SSE,hired,Avery Roberts
-Oxford,Origin,SE,hired,Gareth Jones
-Oxford,Origin,SE,hired,Harper Turner
-Oxford,Origin,SE,hired,Ethan Phillips
-Oxford,Origin,SE,backfill,Sofia Campbell
-Oxford,Origin,JSE,hired,Jack Parker
-Oxford,Origin,JSE,hired,Lily Evans
-Gurugram,Pantheon,SSE,incremental,Aiden Edwards
-Gurugram,Pantheon,SE,incremental,Chloe Collins
-Gurugram,Pantheon,SE,incremental,Owen Stewart
-Gurugram,EOS Application,Front End,hired,Grace Morris
-Gurugram,EOS Application,SE,proposed,Liam Rogers
-Gurugram,EOS Application,SE,proposed,Zoe Reed
-Gurugram,EOS Application,JSE,proposed,Noah Cook
-Gurugram,Flex Explorer,SSE,hired,Aria Morgan
-Gurugram,Flex Explorer,SE,hired,Leo Bell
-Gurugram,Flex Explorer,SE,hired,Mila Murphy
-Gurugram,Flex Explorer,SE,hired,Sebastian Bailey
-Gurugram,,Site Lead,hired,Victoria Rivera
-Gurugram,Origin,SSE,incremental,Jackson Cooper
-Gurugram,Origin,SE,incremental,Luna Richardson
+Location,Team,SubTeam,RoleLabel,Status,Name
+Oxford,,,HoPE,hired,Sarah Mitchell
+Oxford,,,PSE,hired,David Thompson
+Oxford,Pantheon,red,SEM,hired,James Anderson
+Oxford,Pantheon,red,SE,hired,Emma Wilson
+Oxford,Pantheon,blue,SE,hired,Michael Brown
+Oxford,Pantheon,blue,JSE,hired,Olivia Davis
+Oxford,EOS Application,green,SEM,hired,Robert Taylor
+Oxford,EOS Application,green,SE,hired,Sophia Martinez
+Oxford,EOS Application,yellow,SE,hired,William Garcia
+Oxford,EOS Application,yellow,SE,hired,Isabella Rodriguez
+Oxford,EOS Application,green,JSE,hired,Daniel Lee
+Oxford,Flex Explorer,red,SSE,hired,Mia Walker
+Oxford,Flex Explorer,red,SE,hired,Joseph Hall
+Oxford,Flex Explorer,blue,SE,hired,Charlotte Allen
+Oxford,Flex Explorer,blue,SE,hired,Thomas Young
+Oxford,Chronos,red,SSE,hired,Amelia King
+Oxford,Chronos,red,SE,hired,Christopher Wright
+Oxford,Chronos,red,SE,hired,Henry Lopez
+Oxford,Chronos,blue,SE,hired,Evelyn Hill
+Oxford,Chronos,blue,SE,hired,Alexander Scott
+Oxford,Chronos,blue,JSE,hired,Abigail Green
+Oxford,Chronos,yellow,JSE,hired,Benjamin Adams
+Oxford,Chronos,yellow,JSE,hired,Emily Baker
+Oxford,Chronos,yellow,JSE,hired,Matthew Nelson
+Oxford,Chronos,green,JSE,incremental,Ella Carter
+Oxford,Chronos,green,JSE,incremental,Lucas Mitchell
+Oxford,Origin,red,SSE,hired,Avery Roberts
+Oxford,Origin,red,SE,hired,Gareth Jones
+Oxford,Origin,blue,SE,hired,Harper Turner
+Oxford,Origin,blue,SE,hired,Ethan Phillips
+Oxford,Origin,green,SE,backfill,Sofia Campbell
+Oxford,Origin,yellow,JSE,hired,Jack Parker
+Oxford,Origin,yellow,JSE,hired,Lily Evans
+Gurugram,Pantheon,green,SSE,incremental,Aiden Edwards
+Gurugram,Pantheon,green,SE,incremental,Chloe Collins
+Gurugram,Pantheon,yellow,SE,incremental,Owen Stewart
+Gurugram,EOS Application,red,Front End,hired,Grace Morris
+Gurugram,EOS Application,red,SE,proposed,Liam Rogers
+Gurugram,EOS Application,blue,SE,proposed,Zoe Reed
+Gurugram,EOS Application,blue,JSE,proposed,Noah Cook
+Gurugram,Flex Explorer,green,SSE,hired,Aria Morgan
+Gurugram,Flex Explorer,green,SE,hired,Leo Bell
+Gurugram,Flex Explorer,yellow,SE,hired,Mila Murphy
+Gurugram,Flex Explorer,yellow,SE,hired,Sebastian Bailey
+Gurugram,,,Site Lead,hired,Victoria Rivera
+Gurugram,Origin,red,SSE,incremental,Jackson Cooper
+Gurugram,Origin,blue,SE,incremental,Luna Richardson
