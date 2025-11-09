@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import styled from 'styled-components';
-import { Typography, Space, theme } from 'antd';
+import { Typography, Space } from 'antd';
 import { OrgDataRow, Status } from '../core/types';
 
 const { Text } = Typography;
@@ -9,16 +9,13 @@ const RoleContainer = styled(Space)`
   width: 100%;
 `;
 
-const RoleItem = styled.div`
+const RoleItem = styled.div<{ $bgColor?: string }>`
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 2px 4px;
   border-radius: 4px;
-  background-color: ${() => {
-    const { token } = theme.useToken();
-    return token.colorFillTertiary;
-  }};
+  background-color: ${({ $bgColor }) => $bgColor || 'transparent'};
 `;
 
 interface RoleCellBreakdownProps {
@@ -28,7 +25,7 @@ interface RoleCellBreakdownProps {
 interface RoleCount {
   key: number;
   roleLabel: string;
-  status: Status;
+  color: string;
 }
 
 
@@ -47,7 +44,7 @@ const RoleCellBreakdown = ({ data }: RoleCellBreakdownProps) => {
       return {
         key: i,
         roleLabel: `${i}- ${row.Name ? row.Name : "-"} (${row.RoleLabel})`,
-        status: row.Status
+        color: statusColors[row.Status]
       }
     });
 
@@ -61,9 +58,9 @@ const RoleCellBreakdown = ({ data }: RoleCellBreakdownProps) => {
 
   return (
     <RoleContainer direction="vertical" size={4} style={{ width: '100%' }}>
-      {roleCounts.map(({ roleLabel, status }) => (
-        <RoleItem key={roleLabel}>
-          <Text style={{ fontSize: 11, marginRight: 8, color: statusColors[status] }} ellipsis>{roleLabel}</Text>
+      {roleCounts.map(({ roleLabel, color }) => (
+        <RoleItem key={roleLabel} $bgColor={color}>
+          <Text style={{ fontSize: 11, marginRight: 8 }} ellipsis>{roleLabel}</Text>
         </RoleItem>
       ))}
     </RoleContainer>
